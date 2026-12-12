@@ -189,7 +189,15 @@ function dock() {
   forms.forEach((form) => io.observe(form));
 }
 
+/** A page that holds the compact enquiry block (#enquire) sends the Enquire buttons to it instead of
+    /contact/. Without JavaScript they keep /contact/. */
+function enquire() {
+  if (!document.getElementById('enquire')) return;
+  document.querySelectorAll('[data-enquire]').forEach((a) => a.setAttribute('href', '#enquire'));
+}
+
 chrome();
+enquire();
 menu();
 tabs();
 scrollers();
