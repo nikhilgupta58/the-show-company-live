@@ -53,11 +53,13 @@
     },
     "/stand-up-comedy-shows/": {
       "title": "Comedian Booking: Book Stand-Up Comedians | The Show Company",
-      "description": "Comedian booking in India: book a stand-up comedian for a college fest, corporate event or ticketed show. Fee bands, one contract, a shortlist in 48 hours.",
+      "description": "Comedian booking in India: book a stand-up comedian for a corporate event, office party, college fest or ticketed show. A shortlist in 48 hours.",
       "h1": "Comedian booking in India: book a stand-up comedian",
       "primary": "comedian booking",
       "secondary": [
-        "book a comedian",
+        "how to book a comedian",
+        "book a comedian for an office party",
+        "office parties",
         "book a stand-up comedian",
         "hire a stand-up comedian",
         "comedian for a corporate event",
@@ -69,7 +71,8 @@
       "protected": [
         "stand-up comedy shows",
         "book stand-up comedians",
-        "stand up comedian booking"
+        "stand up comedian booking",
+        "book a comedian"
       ],
       "minWords": 500
     },
@@ -98,8 +101,8 @@
       "minWords": 500
     },
     "/college-fest-entertainment/": {
-      "title": "College Fest Artist Booking in India | The Show Company",
-      "description": "College fest artist booking and event entertainment for your annual fest: comedians, DJ nights, singers and bands. Book early for your dates.",
+      "title": "College Fest Artist Booking: Singers, DJ Nights, Comedy",
+      "description": "Planning a college fest? College fest artist booking for pro-nights, DJ nights and comedy nights: singers, DJs, comedians and bands, quoted in 48 hours.",
       "h1": "College fest artist booking, produced properly",
       "primary": "college fest artist booking",
       "secondary": [
@@ -111,7 +114,10 @@
         "campus fests",
         "student committees",
         "college event entertainment",
-        "college annual fest"
+        "college annual fest",
+        "college fest season",
+        "DJ night",
+        "singer pro-night"
       ],
       "protected": [
         "college fest artist booking",
@@ -233,9 +239,12 @@
         "comedian booking cost India",
         "comedian booking price",
         "comedian booking fees",
-        "how much does a stand-up comedian charge in India",
+        "how much does a stand up comedian charge in India",
         "stand-up comedian fees",
-        "fee bands"
+        "fee bands",
+        "stand-up comedian price list",
+        "stand-up comedian rates in India",
+        "hire a comedian"
       ],
       "protected": [
         "comedian booking cost"

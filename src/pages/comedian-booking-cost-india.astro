@@ -42,8 +42,9 @@ const examples = [
 // Each answer is written once and used twice: as the visible answer and as the FAQPage text.
 const faqs = [
   {
-    q: 'How much does a stand-up comedian charge in India?',
-    a: '<p>Stand-up comedian fees in India fall into three bands: ₹50,000–₹1.5 lakh for an emerging club-circuit comedian, ₹2–8 lakh for an established touring name, and ₹10 lakh and above for a national headliner with an OTT special or a mass following. That is the fee for the performance alone. Production and travel come on top, and the date, city and format move the comedian booking price within each band.</p>',
+    // Worded as Google's People Also Ask shows it (rank check 2026-12-12, "stand up comedian booking").
+    q: 'How much does a stand up comedian charge in India?',
+    a: '<p>Stand-up comedian rates in India fall into three bands: ₹50,000–₹1.5 lakh for an emerging club-circuit comedian, ₹2–8 lakh for an established touring name, and ₹10 lakh and above for a national headliner with an OTT special or a mass following. That is the fee for the performance alone. Production and travel come on top, and the date, city and format move the comedian booking price within each band. To hire a comedian, send your date, city and audience, and you get one written quote within 48 hours.</p>',
   },
   {
     q: 'What moves the price of booking a comedian?',
@@ -115,13 +116,13 @@ const jsonLd = [
     <div class="wrap">
       {/* The short answer (strategy §2.1: kept verbatim), directly above the table it summarises.
           Two sentences and four prices: reference copy, so it is set in the body face, not as a lead. */}
-      <SectionHeader title="Fee bands by artist tier">
+      <SectionHeader title="Stand-up comedian price list: fee bands by artist tier">
         <p class="dim">
           The cost to book a comedian in India is typically <span class="num">₹50,000–₹1.5 lakh</span> for emerging club-circuit comedians, <span class="num">₹2–8 lakh</span> for established touring names, and <span class="num">₹10 lakh</span> and above for national headliners with large social followings or OTT specials. Add production (sound, lighting, stage) and artist travel on top: typically <span class="num">₹40,000–₹3 lakh</span>, depending on venue size and city.
         </p>
       </SectionHeader>
       <FeeTable
-        caption={`Comedian booking cost, India, by artist tier · updated ${updated.label}`}
+        caption={`Comedian booking cost, India: stand-up comedian fees by artist tier · updated ${updated.label}`}
         columns={['Artist tier', 'Typical fee', 'Best for']}
         rows={fees}
         note="Ranges are indicative for 2026 and vary by date, city and format. A specific artist’s quote can sit outside these bands — always confirm against real availability."

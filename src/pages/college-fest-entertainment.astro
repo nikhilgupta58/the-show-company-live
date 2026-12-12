@@ -101,6 +101,25 @@ const faqs: { q: string; a: string; link?: InlineLink }[] = [
     a: 'Yes. A playback or indie singer is the usual marquee act of a pro-night, on tracks, acoustic or fronting a band. Send your fest dates, footfall and budget, and see singer booking for how it works.',
     link: { text: 'singer booking', href: '/singer-booking/' },
   },
+  {
+    q: 'When is college fest season in India?',
+    a: 'Most campus fests run in two seasons: February–April and September–November. For a fest in February–April, lock the line-up 1–3 months ahead, between November and January. Artist calendars for fest season fill first, and the comedian booking cost guide explains how the date moves the price.',
+    link: { text: 'comedian booking cost guide', href: costGuide },
+  },
+];
+
+// The two nights committees ask for most (founder, 2026-12-12: singers and DJs for college fests lead).
+const marquee: { name: string; text: string; link: InlineLink }[] = [
+  {
+    name: 'DJ night',
+    text: 'The night that closes the fest: a DJ for EDM or Bollywood, with or without our sound and lighting rig. See DJ booking for how it works.',
+    link: { text: 'DJ booking', href: '/dj-booking/' },
+  },
+  {
+    name: 'Singer pro-night',
+    text: 'The marquee night: a playback or indie singer on tracks, acoustic or fronting a band, with hospitality and the rider handled. See singer booking for how it works.',
+    link: { text: 'singer booking', href: '/singer-booking/' },
+  },
 ];
 
 const jsonLd = [
@@ -134,8 +153,8 @@ const jsonLd = [
 ---
 
 <Base
-  title="College Fest Artist Booking in India | The Show Company"
-  description="College fest artist booking and event entertainment for your annual fest: comedians, DJ nights, singers and bands. Book early for your dates."
+  title="College Fest Artist Booking: Singers, DJ Nights, Comedy"
+  description="Planning a college fest? College fest artist booking for pro-nights, DJ nights and comedy nights: singers, DJs, comedians and bands, quoted in 48 hours."
   path={path}
   jsonLd={jsonLd}
 >
@@ -199,6 +218,25 @@ const jsonLd = [
                 <h3 class="t-title">{n.name}</h3>
                 {/* one line: a line break between the parts would print a space before the punctuation */}
                 <p class="night__text">{before}{n.link && <a class="link" href={n.link.href}>{n.link.text}</a>}{after}</p>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="dj-singer-nights" aria-labelledby="marquee-title">
+    <div class="wrap">
+      <SectionHeader id="marquee-title" title="DJ nights and singer pro-nights" />
+      <ul class="columns nights__list" data-reveal="stagger">
+        {
+          marquee.map((n) => {
+            const [before, after] = around(n.text, n.link);
+            return (
+              <li class="night">
+                <h3 class="t-title">{n.name}</h3>
+                <p class="night__text">{before}<a class="link" href={n.link.href}>{n.link.text}</a>{after}</p>
               </li>
             );
           })

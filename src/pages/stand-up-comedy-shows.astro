@@ -46,7 +46,7 @@ const includes = [
 // A step may end in one inline link. Step 2 carries the hero's second action, because on a phone
 // the hero's buttons give way to the dock and the price question needs a visible door.
 const steps = [
-  { name: 'Brief us', text: 'Date, city, venue, audience and budget band, through the', link: { text: 'enquiry form', href: site.nav.cta.href }, end: '.' },
+  { name: 'Brief us', text: 'Date, city, venue, audience (corporate event, office party, college fest or ticketed show) and budget band, through the', link: { text: 'enquiry form', href: site.nav.cta.href }, end: '.' },
   { name: 'Get a shortlist', text: 'Comedians who fit the room and the budget, within 48 hours. See the', link: { text: 'booking cost guide', href: cost }, end: '.' },
   { name: 'Lock the show', text: 'Contract, advance, travel and rider in one agreement.' },
   { name: 'Show day', text: 'We run the sound-check, compering and cues. You watch the show.' },
@@ -54,8 +54,8 @@ const steps = [
 
 // Set length, material and lead times by buyer (content contract S5). Prices live on the cost guide only.
 const buyers = [
-  { title: 'Corporate', text: 'A corporate set runs 45–60 minutes and the comedian is briefed on your audience, industry and red lines. Book 2–4 weeks ahead, 6–8 weeks for December and financial-year-end dates.' },
-  { title: 'College', text: 'A fest comedy night with a touring comedian, with campus auditorium production and travel in the quote. Clean or edgy is the committee’s call. Book 1–3 months ahead; fest season calendars fill first.' },
+  { title: 'Corporate and office parties', text: 'A corporate set, for an annual day, an offsite or an office party, runs 45–60 minutes and the comedian is briefed on your audience, industry and red lines. Book 2–4 weeks ahead, 6–8 weeks for December and financial-year-end dates.' },
+  { title: 'College', text: 'A fest comedy night with a touring comedian, with campus auditorium production and travel in the quote. Clean or edgy is the committee’s call. Fests run February–April and September–November: book 1–3 months ahead, as fest season calendars fill first.' },
   { title: 'Auditorium', text: 'A ticketed show with a headliner in an 800–2,000 seat venue, priced flat or as a revenue share, with ticketing and promotion in the deal. Book 3–6 months ahead.' },
 ];
 
@@ -66,6 +66,16 @@ const faqs = [
     q: 'How much does it cost to book a stand-up comedian in India?',
     a: 'It depends on the comedian, the venue, the city, the date, the format and travel. You get one written quote within 48 hours of your brief. See our comedian booking cost guide for what moves the price.',
     link: { text: 'comedian booking cost guide', href: cost },
+  },
+  {
+    q: 'How do I book a comedian?',
+    a: 'In four steps. 1: send the date, city, venue, audience and budget band. 2: within 48 hours you get a shortlist of comedians who fit the room, with real availability. 3: pick one, and the fee, advance, travel and rider go into one contract. 4: on show day we run the sound-check, compering and cues. For what moves the price, see what it costs to book a comedian.',
+    link: { text: 'what it costs to book a comedian', href: cost },
+  },
+  {
+    q: 'Can we book a comedian for an office party?',
+    a: 'Yes. For an office party, a year-end party or a team offsite, the comedian is briefed on your audience, industry and red lines, and a corporate set typically runs 45–60 minutes. Plan 2–4 weeks ahead, and 6–8 weeks for December and financial-year-end dates. To fill the rest of the evening, see corporate event entertainment.',
+    link: { text: 'corporate event entertainment', href: '/corporate-entertainment/' },
   },
   {
     q: 'Can you suggest comedians that fit our audience and budget?',
@@ -123,7 +133,7 @@ const jsonLd = [
 
 <Base
   title="Comedian Booking: Book Stand-Up Comedians | The Show Company"
-  description="Comedian booking in India: book a stand-up comedian for a college fest, corporate event or ticketed show. Fee bands, one contract, a shortlist in 48 hours."
+  description="Comedian booking in India: book a stand-up comedian for a corporate event, office party, college fest or ticketed show. A shortlist in 48 hours."
   path={path}
   jsonLd={jsonLd}
 >
@@ -133,7 +143,7 @@ const jsonLd = [
       <span class="t-kicker su-h1__kicker">Comedian booking in India:</span>
       <span class="su-h1__line">book a <span class="nowrap">stand-up</span> comedian</span>
     </h1>
-    <p slot="lead" class="t-lead">Book stand-up comedians for college fests, corporate evenings and ticketed shows. From club nights to 2,000-seat auditoriums, we book the comedian, build the stage and fill the room.</p>
+    <p slot="lead" class="t-lead">Book stand-up comedians for college fests, corporate events, office parties and ticketed shows. From club nights to 2,000-seat auditoriums, we book the comedian, build the stage and fill the room.</p>
     <Fragment slot="actions">
       <Button href={site.nav.cta.href} icon="arrow-right">Get a comedian shortlist</Button>
       <Button href={cost} variant="outline">What a comedian costs</Button>
@@ -198,7 +208,7 @@ const jsonLd = [
   <section class="section" aria-label="How booking works">
     <div class="wrap split">
       <div class="split__aside booking__col">
-        <SectionHeader stack title="How stand-up comedian booking works" />
+        <SectionHeader stack title="How to book a comedian" lead="Stand-up comedian booking in four steps, for a corporate event, an office party, a college fest or a ticketed show." />
         <StandupStage class="booking__fig" alt="Line drawing of a mic stand and a stool on a stage, under a spotlight" />
       </div>
 
