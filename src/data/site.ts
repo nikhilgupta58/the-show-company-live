@@ -23,6 +23,7 @@ const djs: NavLink = { label: 'DJ booking', href: '/dj-booking/' };
 // ActLinks.astro cross-links them.
 export const actPages: NavLink[] = [comedy, singers, djs, magicians, bands];
 const pricing: NavLink = { label: 'Booking cost guide', href: '/comedian-booking-cost-india/' };
+const guides: NavLink = { label: 'Guides', href: '/guides/' };
 const work: NavLink = { label: 'Work', href: '/work/' };
 const about: NavLink = { label: 'About', href: '/about/' };
 const contactPage: NavLink = { label: 'Contact', href: '/contact/' };
@@ -76,7 +77,7 @@ export const site = {
   footer: {
     groups: [
       { title: 'Services', links: [comedy, corporate, college, artists, singers, djs, magicians, bands, events, pricing] },
-      { title: 'Company', links: [home, work, about, contactPage] },
+      { title: 'Company', links: [home, work, guides, about, contactPage] },
     ] as { title: string; links: NavLink[] }[],
     copyright: 'The Show Company. All Rights Reserved.',
     year: '2026',

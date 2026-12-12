@@ -1,0 +1,79 @@
+---
+// /guides/ — the index of planning guides (guides-plan-2026-12-12.md). Two new guides plus the existing
+// comedian booking cost guide, which stays at its own URL. Only guides the research supported are listed;
+// add one here when a new guide ships.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import RuledList from '../../components/RuledList.astro';
+import NextBand from '../../components/NextBand.astro';
+import { photos } from '../../data/photos';
+import { site, organization } from '../../data/site';
+
+const path = '/guides/';
+const pageUrl = `${site.url}${path}`;
+const enquire = site.nav.cta.href;
+const title = 'Event Entertainment Guides | The Show Company';
+const description = 'Planning guides from an artist booking team: a technical rider template, office annual day ideas and what it costs to book a comedian in India.';
+const h1 = 'Event entertainment guides';
+
+const guides = [
+  {
+    title: 'Technical rider template for comedians, singers and DJs',
+    text: 'What a technical rider covers, a fill-in template, example entries by act, and seven steps to check a rider against your venue.',
+    link: { href: '/guides/technical-rider-template/', label: 'Read the technical rider guide' },
+  },
+  {
+    title: 'Annual day celebration ideas for the office',
+    text: 'A run of show for an office annual day or year-end party, which act fits which hour, a planning timeline and what to put in your brief.',
+    link: { href: '/guides/office-annual-day-ideas/', label: 'Read the annual day guide' },
+  },
+  {
+    title: 'How much does it cost to book a comedian in India?',
+    text: 'Fee bands by comedian tier, what moves the price, and three realistic budgets.',
+    link: { href: '/comedian-booking-cost-india/', label: 'Read the comedian booking cost guide' },
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#page`,
+    name: h1,
+    description,
+    url: pageUrl,
+    publisher: { '@id': organization['@id'] },
+    inLanguage: 'en-IN',
+    hasPart: guides.map((g) => ({ '@type': 'Article', headline: g.title, url: `${site.url}${g.link.href}` })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: pageUrl },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <Hero photo={photos.emptyStageTruss} size="compact" ratio="3/2" ratioSmall="16/9">
+    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Guides' }]} />
+    <h1 slot="title">{h1}</h1>
+    <p slot="lead" class="t-lead">Practical guides for planning an office party, an annual day or a college fest, written from how we book comedians, singers and DJs: briefs, riders, timelines and costs.</p>
+    <Fragment slot="actions"><Button href={enquire} icon="arrow-right">Send a brief</Button></Fragment>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Guides" />
+      <RuledList items={guides} level={3} />
+    </div>
+  </section>
+
+  <NextBand href="/artist-booking/" title="Artist booking" blurb="Comedians, singers, DJs, bands and anchors." />
+</Base>

@@ -1,0 +1,240 @@
+---
+// /guides/technical-rider-template/ — a technical rider guide and template for the organiser's side.
+// Research (docs/redesign-2.0/seo/guides-plan-2026-12-12.md): "technical rider" 1,000/mo (Nov–Feb 1,300),
+// "artist rider" 260, "hospitality rider" 70; People Also Ask on the SERP: What is a technical rider? ·
+// How to make a tech rider? · Who is in charge of the technical rider? · What is a tech rider for DJs?
+// Process facts only from the site (rider matched to the venue, VIGOR MENTORS where the venue has none,
+// venue system checked against the rider before the date, rider in the one agreement, bands send a rider
+// and stage plot with the shortlist). No fees, no named artists, no statistics.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import TextLink from '../../components/TextLink.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import RuledList from '../../components/RuledList.astro';
+import DataTable from '../../components/DataTable.astro';
+import FaqItem from '../../components/FaqItem.astro';
+import NextBand from '../../components/NextBand.astro';
+import { photos } from '../../data/photos';
+import { site, organization } from '../../data/site';
+
+const path = '/guides/technical-rider-template/';
+const pageUrl = `${site.url}${path}`;
+const enquire = site.nav.cta.href;
+const title = 'Technical Rider Template for Comedians, Singers and DJs';
+const description = 'A technical rider template for event organisers: what a technical rider covers for a comedian, singer or DJ, a fill-in checklist, and who signs it off.';
+const h1 = 'Technical rider template for comedians, singers and DJs';
+const published = '2026-12-12';
+
+const covers = [
+  { title: 'Contacts and set details', text: 'The act, the event, the date, the set length and set time, and one technical contact on the artist’s side.' },
+  { title: 'Stage plot', text: 'A drawing of the stage seen from above: where the performer stands, where each microphone, monitor, instrument or DJ table goes, and where power is needed.' },
+  { title: 'Input list', text: 'Every microphone, instrument and playback source that goes into the sound desk, one line each, with the stand it needs.' },
+  { title: 'Monitors', text: 'How many speakers face the performer and where they sit, so they can hear themselves over the room.' },
+  { title: 'Backline and equipment', text: 'What the artist brings and what the organiser must supply: amplifiers, a keyboard stand, DJ decks, a stool, a table.' },
+  { title: 'Lighting', text: 'At minimum a front light on the performer, plus any wash, colour or cues the act asks for.' },
+  { title: 'Power', text: 'Where on stage power points are needed and for what.' },
+  { title: 'Schedule', text: 'Load-in, sound check, doors, set time and load-out, in that order.' },
+];
+
+// The template table: what to list, with example entries per act. Examples, not requirements:
+// the artist's own rider always overrides them.
+const tableRows = [
+  ['Microphones', 'A handheld mic and a spare, on a stand that can be removed', 'A vocal mic each for the singer and any backing vocalist', 'A mic for announcements, if the DJ talks on the mic'],
+  ['Playback and inputs', 'Usually none; a line for walk-on music if the act uses it', 'A playback line for backing tracks, and one input per accompanying musician', 'Inputs from the DJ mixer to the sound desk'],
+  ['Monitors', 'One facing the performer in a large room', 'One or more facing the singer and each musician', 'A booth monitor beside the decks'],
+  ['Stage furniture', 'A stool and water within reach', 'Stands for instruments and music', 'A steady table or riser at the height the DJ asks for'],
+  ['Lighting', 'A front light on the face; the room dim, not dark', 'Front light plus a wash for the stage', 'Light on the booth, plus whatever the show design calls for'],
+  ['Power', 'Rarely needed on stage', 'At each instrument position', 'At the booth, on a supply shared with nothing else'],
+];
+
+const check = [
+  { title: 'Get the rider with the shortlist', text: 'Ask for each act’s technical rider and, for bands, the stage plot before you choose, so the venue can check space and sound while you decide.' },
+  { title: 'Send it to the venue or sound vendor the same day', text: 'The person who runs the venue’s sound should read every line, not only the sales contact.' },
+  { title: 'Mark every line', text: 'Three answers only: the venue has it, it will be hired in, or a substitute is agreed with the artist’s side.' },
+  { title: 'Put the answers in the agreement', text: 'Fee, advance, travel and rider belong in one signed document, so nobody argues about a microphone on the day.' },
+  { title: 'Check stage size and power on site or in photos', text: 'The usual show-day surprises are a small stage, a riser that is not there, or no power where the stage plot shows it.' },
+  { title: 'Fix the sound check time', text: 'Put it in the schedule before doors, with the artist’s side and the sound vendor both confirmed.' },
+  { title: 'Name one person on each side', text: 'One technical contact for the artist, one for the venue, one for the organiser, with phone numbers on the rider.' },
+];
+
+const faqs = [
+  {
+    q: 'What is a technical rider?',
+    a: 'A technical rider is the document an artist sends before a show listing what they need to perform: sound, microphones, monitors, stage furniture, lighting, power and timings. It is often called a tech rider. Requests that are not technical, such as a green room, food or travel, go in a separate hospitality rider.',
+  },
+  {
+    q: 'How do you make a tech rider?',
+    a: 'Start with a stage plot and an input list, then add monitors, equipment you bring and equipment you need, lighting, power and the schedule. Put a technical contact and the date on the first page. The fill-in template on this page has every heading in order.',
+  },
+  {
+    q: 'Who is in charge of the technical rider?',
+    a: 'The artist’s side writes it, and the organiser is responsible for delivering it, usually through the venue or a sound vendor. When you book through The Show Company, we match the artist’s technical rider to your venue, check the venue’s system against it before the date, and bring in sound and lighting through our partner VIGOR MENTORS where the venue has none.',
+  },
+  {
+    q: 'What is a tech rider for DJs?',
+    a: `A tech rider for DJs lists the decks and mixer the DJ plays on, or confirms they bring their own rig, plus the booth monitor, the table or riser height, power at the booth and how the mixer connects to the sound system. See <a href="/dj-booking/">DJ booking</a> for how we handle the rig.`,
+  },
+  {
+    q: 'What is the difference between a technical rider and a hospitality rider?',
+    a: 'A technical rider covers what happens on stage: sound, light, power and timings. A hospitality rider covers the artist off stage: travel, stay, a green room, food and water. Both are part of the booking, and both should be agreed before the contract is signed.',
+  },
+  {
+    q: 'Does a stand-up comedian need a technical rider?',
+    a: `Yes, even if it is short. A comedian needs a working microphone and a spare, a stand that can be moved, a front light and a quiet room with the bar and kitchen noise kept down. Writing it down prevents a familiar office-party problem: a comedian on a dance-floor sound system with the lights off. See <a href="/stand-up-comedy-shows/">stand-up comedian booking</a>.`,
+  },
+];
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: h1,
+    description,
+    author: organization,
+    publisher: { '@id': organization['@id'] },
+    mainEntityOfPage: pageUrl,
+    image: `${site.url}${site.ogImage.path}`,
+    datePublished: published,
+    dateModified: published,
+    inLanguage: 'en-IN',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${site.url}/guides/` },
+      { '@type': 'ListItem', position: 3, name: 'Technical rider template', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  },
+];
+---
+
+<Base title={title} description={description} path={path} og={{ type: 'article' }} jsonLd={jsonLd}>
+  <Hero photo={photos.soundcheck} size="compact" ratio="3/2" ratioSmall="16/9">
+    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'Technical rider template' }]} />
+    <h1 slot="title">{h1}</h1>
+    <p slot="lead" class="t-lead">A technical rider is the document an artist sends before a show listing the sound, stage, lighting and power they need. This guide is for the organiser who receives it: what it covers, a template you can copy, and how to check it against your venue.</p>
+    <Fragment slot="actions">
+      <Button href="#template" icon="arrow-right">Go to the template</Button>
+      <Button href={enquire} variant="outline">Book an artist</Button>
+    </Fragment>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="What is a technical rider?" />
+      <div class="prose measure">
+        <p>A technical rider, or tech rider, tells the organiser, the venue and the sound vendor exactly what an act needs on stage. A hospitality rider is the separate list for everything off stage: travel, stay, a green room, food and water. Together they are the artist rider.</p>
+        <p>In a comedy club with a house system, the rider is mostly a confirmation. For an office party in a hotel ballroom or a college fest on an open-air stage, it decides whether the first ten minutes of the show work. Every booking we make for a comedian, singer or DJ includes matching the artist’s rider to the venue, and checking the venue’s own system against it before the date.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="What a technical rider covers" lead="Eight headings, in the order a sound engineer reads them." />
+      <RuledList items={covers} level={3} />
+    </div>
+  </section>
+
+  <section class="section" id="template">
+    <div class="wrap">
+      <SectionHeader title="Technical rider template">
+        <p class="t-lead">Copy this, fill one line per heading, and send it to the venue and the sound vendor. A line you cannot fill is a question for the artist’s side, not a blank.</p>
+      </SectionHeader>
+      <pre class="template" aria-label="Technical rider template, plain text"><code>TECHNICAL RIDER
+
+Act:                         Event:
+Date:                        Venue and city:
+Set length:                  Set time:
+Artist technical contact:    name, phone
+Venue technical contact:     name, phone
+Organiser contact:           name, phone
+
+1. Stage        size, height, riser, stool or table
+2. Stage plot   attached: where performer, mics, monitors and power go
+3. Inputs       one line per mic, instrument or playback source, with its stand
+4. Monitors     how many, and where they face
+5. Equipment    brought by the artist / supplied by the organiser
+6. Lighting     front light on the performer; wash; cues
+7. Power        points needed on stage, and where
+8. Schedule     load-in, sound check, doors, set, load-out
+9. Not available at this venue, and the agreed substitute
+
+Hospitality rider: attached separately (travel, stay, green room, food)
+
+Signed off:   artist side ____   organiser ____   sound vendor ____</code></pre>
+      <div class="example-table">
+        <DataTable
+          caption="Example entries by act. The artist’s own rider overrides every example."
+          columns={['What to list', 'Comedian', 'Singer (tracks or acoustic)', 'DJ']}
+          rows={tableRows}
+          figure={-1}
+        />
+      </div>
+      <p class="prose measure after">A singer fronting a full band needs a full input list and stage plot; bands send both with the shortlist. See <a href="/live-band-booking/">live band booking</a>, <a href="/singer-booking/">singer booking</a> and <a href="/dj-booking/">DJ booking</a> for how each act is booked.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="How to check a rider against your venue" lead="Seven steps, from shortlist to sound check." />
+      <RuledList numbered items={check} />
+      <p class="prose measure after">College fests on a campus system and office parties in hotel ballrooms are where a rider needs the closest check. For a fest, see <a href="/college-fest-entertainment/">college fest artist booking</a>; for an office party or annual day, see <a href="/corporate-entertainment/">corporate event entertainment</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__aside">
+        <SectionHeader stack size="h3" title="Technical rider FAQs" lead="Booking an act? We reply within 24 hours and send a shortlist within 48 hours of your brief.">
+          <TextLink href={enquire}>Send a brief</TextLink>
+        </SectionHeader>
+      </div>
+      <div class="split__main">
+        {
+          faqs.map((f) => (
+            <FaqItem question={f.q} group="rider-faq">
+              <p set:html={f.a} />
+            </FaqItem>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <NextBand href="/guides/office-annual-day-ideas/" title="Annual day celebration ideas" blurb="Plan the entertainment for an office annual day." />
+</Base>
+
+<style>
+  .measure {
+    max-inline-size: 68ch;
+  }
+  .template {
+    margin-block-start: var(--s-6);
+    padding: var(--s-5);
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    white-space: pre;
+  }
+  .example-table {
+    margin-block-start: var(--s-7);
+  }
+  .after {
+    margin-block-start: var(--s-6);
+  }
+</style>

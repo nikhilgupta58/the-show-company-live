@@ -232,6 +232,48 @@
       ],
       "minWords": 450
     },
+    "/guides/": {
+      "title": "Event Entertainment Guides | The Show Company",
+      "description": "Planning guides from an artist booking team: a technical rider template, office annual day ideas and what it costs to book a comedian in India.",
+      "h1": "Event entertainment guides",
+      "minWords": 120
+    },
+    "/guides/technical-rider-template/": {
+      "title": "Technical Rider Template for Comedians, Singers and DJs",
+      "description": "A technical rider template for event organisers: what a technical rider covers for a comedian, singer or DJ, a fill-in checklist, and who signs it off.",
+      "h1": "Technical rider template for comedians, singers and DJs",
+      "primary": "technical rider",
+      "secondary": [
+        "tech rider",
+        "technical rider template",
+        "hospitality rider",
+        "artist rider",
+        "stage plot",
+        "input list",
+        "tech rider for DJs"
+      ],
+      "protected": [
+        "technical rider"
+      ],
+      "minWords": 700
+    },
+    "/guides/office-annual-day-ideas/": {
+      "title": "Annual Day Celebration Ideas: Office Entertainment Plan",
+      "description": "Annual day celebration ideas for the office from a booking team: a run of show, which act fits which hour, a planning timeline and a brief checklist.",
+      "h1": "Annual day celebration ideas for the office: plan the entertainment",
+      "primary": "annual day celebration ideas",
+      "secondary": [
+        "office annual day",
+        "annual function ideas",
+        "year-end party",
+        "company annual day",
+        "run of show"
+      ],
+      "protected": [
+        "annual day celebration ideas"
+      ],
+      "minWords": 700
+    },
     "/comedian-booking-cost-india/": {
       "title": "How Much Does It Cost to Book a Comedian in India? (2026)",
       "description": "The cost to book a comedian in India: ₹50,000–₹1.5 lakh for emerging acts, ₹2–8 lakh for touring names, ₹10 lakh+ for headliners.",

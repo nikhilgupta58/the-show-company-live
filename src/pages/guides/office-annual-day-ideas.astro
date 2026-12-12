@@ -1,0 +1,202 @@
+---
+// /guides/office-annual-day-ideas/ — annual day celebration ideas for an office, from the booking side.
+// Research (docs/redesign-2.0/seo/guides-plan-2026-12-12.md): "annual day celebration ideas" 110/mo
+// (Dec–Mar 170–210), "office annual day" 140, "annual function ideas" 70, "corporate event ideas" 90;
+// People Also Ask on "office annual day": How to celebrate annual day? · What is a good theme for a
+// company annual day? The SERP mixes event-agency pages and agency blogs. Intent is planning, not
+// booking, so it does not compete with /corporate-entertainment/ (which owns "corporate event
+// entertainment" and the office-party FAQ). Founder: comedians, singers and DJs lead. Process facts are
+// the site's own (45–60 minute corporate set, briefed on red lines; 2–4 weeks ahead, 6–8 for December
+// and financial-year-end dates; contract with cancellation terms and a comparable backup; reply in 24
+// hours, shortlist in 48). No fees, no named artists, no statistics.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import TextLink from '../../components/TextLink.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import RuledList from '../../components/RuledList.astro';
+import DataTable from '../../components/DataTable.astro';
+import FaqItem from '../../components/FaqItem.astro';
+import NextBand from '../../components/NextBand.astro';
+import { photos } from '../../data/photos';
+import { site, organization } from '../../data/site';
+
+const path = '/guides/office-annual-day-ideas/';
+const pageUrl = `${site.url}${path}`;
+const enquire = site.nav.cta.href;
+const title = 'Annual Day Celebration Ideas: Office Entertainment Plan';
+const description = 'Annual day celebration ideas for the office from a booking team: a run of show, which act fits which hour, a planning timeline and a brief checklist.';
+const h1 = 'Annual day celebration ideas for the office: plan the entertainment';
+const published = '2026-12-12';
+
+const runOfShow = [
+  { title: 'Arrival and welcome', text: 'Guests arrive to music kept low enough to talk over. An anchor opens the evening, sets the order and keeps it on time.' },
+  { title: 'Leadership address and awards', text: 'The formal part goes first, while the room is fresh and seated. The anchor writes the links between speakers and award categories, so share the run-of-show early.' },
+  { title: 'The headline act, while everyone is seated', text: 'A stand-up comedian is the act that needs a seated, listening room. A corporate set runs 45–60 minutes, and the comedian is briefed on your audience, industry and red lines.' },
+  { title: 'Dinner with a singer', text: 'A singer on backing tracks or acoustic through dinner: Bollywood, retro or regional, chosen for the room.' },
+  { title: 'The after-party with a DJ', text: 'Once dinner is served, the DJ takes the room to the dance floor and closes the night.' },
+];
+
+const ideas = [
+  { title: 'A comedy night for the whole office', text: 'One comedian, one seated room, clean material that a mixed audience of teams, seniors and families can share.', link: { href: '/stand-up-comedy-shows/', label: 'Stand-up comedian booking' } },
+  { title: 'A singer who matches your theme', text: 'Pick the theme first, because it decides the music: a retro night wants a retro set, a Bollywood night wants a Bollywood singer.', link: { href: '/singer-booking/', label: 'Singer booking' } },
+  { title: 'A DJ-led after-party', text: 'The simplest way to turn an awards evening into a party. The DJ plays on their own rig or ours, matched to the venue.', link: { href: '/dj-booking/', label: 'DJ booking' } },
+  { title: 'Employee performances, then a professional close', text: 'Teams perform early in the evening while energy is high; a professional act closes so the night ends on its strongest moment.' },
+  { title: 'An anchor-led awards segment', text: 'A bilingual anchor keeps a long list of awards moving and fills the gaps between speakers.', link: { href: '/artist-booking/#anchors', label: 'Anchors and emcees' } },
+  { title: 'A year-end party instead of a formal day', text: 'Same building blocks, fewer speeches: a short address, a comedian or a singer, then the DJ.' },
+];
+
+const timeline = [
+  ['6–8 weeks before', 'Book the act for a December or financial-year-end date. These dates are the most contested.'],
+  ['2–4 weeks before', 'Book the act for most other dates. Sign the contract, with cancellation terms and a comparable backup written in.'],
+  ['2 weeks before', 'Send the draft run-of-show to the anchor and the comedian’s brief: audience, industry, red lines.'],
+  ['1 week before', 'Check the venue’s sound and lighting against each artist’s technical rider. Agree what is hired in.'],
+  ['Show day', 'Sound check before doors, one point of contact on the ground, and the run-of-show on paper for everyone.'],
+];
+
+const brief = [
+  { title: 'Occasion and headcount', text: 'Annual day, year-end party or awards night, and how many people.' },
+  { title: 'Date, city and venue', text: 'A hotel ballroom, an office floor, a resort lawn: each needs a different setup.' },
+  { title: 'Who is in the room', text: 'Languages, age range, whether families attend, and what content is off limits.' },
+  { title: 'The draft run-of-show', text: 'Speeches, awards, dinner and the time the venue closes.' },
+  { title: 'A budget band', text: 'So the shortlist holds only acts you can actually book.' },
+];
+
+const faqs = [
+  {
+    q: 'How do you celebrate an annual day in the office?',
+    a: 'Build the evening around its order: a welcome, the leadership address and awards while everyone is seated and fresh, a headline act such as a stand-up comedian, dinner with a singer, and a DJ for the after-party. An anchor holds the run-of-show together and keeps it on time.',
+  },
+  {
+    q: 'What is a good theme for a company annual day?',
+    a: 'Choose a theme your music and dress code can carry, such as a retro night or a Bollywood night, and book the entertainment to match it. A theme decides the singer’s set and the DJ’s music more than the decor. Tell us the theme in your brief and we shortlist acts who fit it.',
+  },
+  {
+    q: 'How far ahead should we book entertainment for an annual day?',
+    a: 'Book 2–4 weeks ahead for most dates and 6–8 weeks ahead for December and financial-year-end dates. We reply within 24 hours of an enquiry and send a shortlist within 48 hours of your brief.',
+  },
+  {
+    q: 'Can the comedy be kept clean for a mixed office audience?',
+    a: 'Yes. A corporate comedian is briefed on your audience, your industry and your red lines before the show, and the set is written for a mixed room of teams, seniors and, where they attend, families.',
+  },
+  {
+    q: 'What if the artist cancels?',
+    a: 'Cancellation terms are written into every contract, and for every booking we keep a backup option of comparable profile. If a cancellation happens, you get the replacement or the refund.',
+  },
+  {
+    q: 'Do you plan the whole annual day or only book the artists?',
+    a: `Either. We can book the comedian, singer and DJ, or run the whole evening: artists, stage, sound and lighting, and a producer on the ground on the day. See <a href="/event-management-company-india/">event management</a> for the full service.`,
+  },
+];
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: h1,
+    description,
+    author: organization,
+    publisher: { '@id': organization['@id'] },
+    mainEntityOfPage: pageUrl,
+    image: `${site.url}${site.ogImage.path}`,
+    datePublished: published,
+    dateModified: published,
+    inLanguage: 'en-IN',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${site.url}/guides/` },
+      { '@type': 'ListItem', position: 3, name: 'Office annual day ideas', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  },
+];
+---
+
+<Base title={title} description={description} path={path} og={{ type: 'article' }} jsonLd={jsonLd}>
+  <Hero photo={photos.hallLightBeams} size="compact" ratio="3/2" ratioSmall="16/9">
+    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'Office annual day ideas' }]} />
+    <h1 slot="title">{h1}</h1>
+    <p slot="lead" class="t-lead">The best annual day celebration ideas are about order, not novelty: the formal part while the room is seated, one act that holds attention, music through dinner, then a dance floor. Here is that plan, with the comedians, singers and DJs we book for office annual days and year-end parties.</p>
+    <Fragment slot="actions">
+      <Button href={enquire} icon="arrow-right">Send your brief</Button>
+      <Button href="/corporate-entertainment/" variant="outline">Corporate entertainment</Button>
+    </Fragment>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="A run of show for an office annual day" lead="Five parts, in this order. Each one sets up the next." />
+      <RuledList numbered items={runOfShow} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Annual day ideas, by what the evening needs" />
+      <div class="prose measure intro">
+        <p>Many annual function ideas lists are about games and decor. These are the entertainment decisions: which act, at what point in the night, and why.</p>
+      </div>
+      <RuledList items={ideas} level={3} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Planning timeline" lead="Work back from the date. December and financial-year-end dates need the most notice." />
+      <DataTable caption="Annual day entertainment: what to do and when" columns={['When', 'What to do']} rows={timeline} figure={-1} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="What to put in your brief" lead="Five things. With them, we reply within 24 hours and shortlist within 48 hours of your brief." />
+      <RuledList items={brief} />
+      <p class="prose measure after">Before the date, every artist’s technical rider is checked against your venue. Our <a href="/guides/technical-rider-template/">technical rider template</a> shows what that covers for a comedian, a singer and a DJ.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__aside">
+        <SectionHeader stack size="h3" title="Office annual day FAQs" lead="Tell us the date, the room and the people in it.">
+          <TextLink href={enquire}>Send your brief</TextLink>
+        </SectionHeader>
+      </div>
+      <div class="split__main">
+        {
+          faqs.map((f) => (
+            <FaqItem question={f.q} group="annual-day-faq">
+              <p set:html={f.a} />
+            </FaqItem>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <NextBand href="/corporate-entertainment/" title="Corporate entertainment" blurb="Comedians, singers, DJs and emcees for annual days and offsites." />
+</Base>
+
+<style>
+  .measure {
+    max-inline-size: 68ch;
+  }
+  .intro {
+    margin-block-end: var(--s-6);
+  }
+  .after {
+    margin-block-start: var(--s-6);
+  }
+</style>
