@@ -61,6 +61,18 @@ const routes = [
     text: 'Comedians, singers, DJs, bands and emcees: real availability, real prices.',
   },
   {
+    kicker: 'Close-up or on stage',
+    name: 'Magician booking',
+    href: '/magician-booking/',
+    text: 'Walkaround, stage magic and mentalism, matched to your room and audience.',
+  },
+  {
+    kicker: 'Acoustic or full band',
+    name: 'Live band booking',
+    href: '/live-band-booking/',
+    text: 'Acoustic duos to full bands, with the sound sorted before the date.',
+  },
+  {
     kicker: 'The whole event',
     name: 'Full-service event management',
     href: '/event-management-company-india/',
@@ -143,9 +155,19 @@ const jsonLd = [
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Live Entertainment Services',
-      itemListElement: ['Stand-up comedy shows', 'College fest entertainment', 'Corporate entertainment', 'Auditorium shows', 'Artist booking', 'Brand collaboration'].map((name) => ({
+      // Names and pages as the "Who is the show for?" rows show them (Auditorium shows: homepage copy, no page of its own).
+      itemListElement: [
+        ['Stand-up comedy shows', '/stand-up-comedy-shows/'],
+        ['College fest entertainment', '/college-fest-entertainment/'],
+        ['Corporate entertainment', '/corporate-entertainment/'],
+        ['Auditorium shows'],
+        ['Artist booking', '/artist-booking/'],
+        ['Magician booking', '/magician-booking/'],
+        ['Live band booking', '/live-band-booking/'],
+        ['Brand collaboration'],
+      ].map(([name, href]) => ({
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name },
+        itemOffered: { '@type': 'Service', name, ...(href && { url: `${site.url}${href}` }) },
       })),
     },
     founder: founders.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role, worksFor: { '@id': org } })),
