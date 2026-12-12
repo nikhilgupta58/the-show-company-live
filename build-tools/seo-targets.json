@@ -141,8 +141,7 @@
         "magician booking",
         "live band booking",
         "singer booking",
-        "DJ booking",
-        "dancer booking"
+        "DJ booking"
       ],
       "protected": [
         "artist booking agency",
@@ -222,23 +221,6 @@
       ],
       "protected": [
         "DJ booking"
-      ],
-      "minWords": 450
-    },
-    "/dancer-booking/": {
-      "title": "Dancer Booking: Dancers & Dance Troupes | The Show Company",
-      "description": "Dancer booking across India: book dancers or a dance troupe for a corporate event, annual day, launch or college fest. A shortlist in 48 hours.",
-      "h1": "Dancer booking: book dancers or a dance troupe for your event",
-      "primary": "dancer booking",
-      "secondary": [
-        "dance troupe",
-        "book dancers",
-        "dancers for an event",
-        "dancers for a corporate event",
-        "sangeet"
-      ],
-      "protected": [
-        "dancer booking"
       ],
       "minWords": 450
     },

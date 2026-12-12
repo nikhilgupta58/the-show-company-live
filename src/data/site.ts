@@ -19,10 +19,9 @@ const magicians: NavLink = { label: 'Magician booking', href: '/magician-booking
 const bands: NavLink = { label: 'Live band booking', href: '/live-band-booking/' };
 const singers: NavLink = { label: 'Singer booking', href: '/singer-booking/' };
 const djs: NavLink = { label: 'DJ booking', href: '/dj-booking/' };
-const dancers: NavLink = { label: 'Dancer booking', href: '/dancer-booking/' };
 // Every act-type booking page, primary acts first (founder, 2026-12-12: comedians, singers, DJs).
 // ActLinks.astro cross-links them.
-export const actPages: NavLink[] = [comedy, singers, djs, magicians, bands, dancers];
+export const actPages: NavLink[] = [comedy, singers, djs, magicians, bands];
 const pricing: NavLink = { label: 'Booking cost guide', href: '/comedian-booking-cost-india/' };
 const work: NavLink = { label: 'Work', href: '/work/' };
 const about: NavLink = { label: 'About', href: '/about/' };
@@ -74,7 +73,7 @@ export const site = {
 
   footer: {
     groups: [
-      { title: 'Services', links: [comedy, corporate, college, artists, singers, djs, magicians, bands, dancers, events, pricing] },
+      { title: 'Services', links: [comedy, corporate, college, artists, singers, djs, magicians, bands, events, pricing] },
       { title: 'Company', links: [home, work, about, contactPage] },
     ] as { title: string; links: NavLink[] }[],
     copyright: 'The Show Company. All Rights Reserved.',
