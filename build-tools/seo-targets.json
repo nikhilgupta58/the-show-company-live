@@ -7,7 +7,7 @@
       "contact@theshowcompany.in",
       "wa.me/917060293132",
       "instagram.com/the_show_company",
-      "Based in India",
+      "Based in Bengaluru",
       "500+ shows",
       "100+ artists",
       "50+ cities",
@@ -34,7 +34,7 @@
     "/": {
       "title": "The Show Company | Live Entertainment & Events India",
       "description": "The Show Company is a pan-India live entertainment company: stand-up comedy, corporate events, college fests and artist booking. 500+ shows in 50+ cities.",
-      "h1": "THE SHOW COMPANY Stand-up comedy, artist booking, college fests and corporate events",
+      "h1": "THE SHOW COMPANY: Stand-up comedy, artist booking, college fests and corporate events",
       "primary": "the show company",
       "secondary": [
         "live entertainment company",
@@ -100,7 +100,7 @@
     },
     "/college-fest-entertainment/": {
       "title": "College Fest Artist Booking in India | The Show Company",
-      "description": "College fest artist booking and college event entertainment for a college annual fest: comedians, DJ nights, singers and bands. Book early for your dates.",
+      "description": "College fest artist booking and event entertainment for your annual fest: comedians, DJ nights, singers and bands. Book early for your dates.",
       "h1": "College fest artist booking, produced properly",
       "primary": "college fest artist booking",
       "secondary": [
@@ -135,13 +135,55 @@
         "DJs",
         "emcees and anchors",
         "booking artists for events",
-        "artist booking agent"
+        "artist booking agent",
+        "event anchor",
+        "host for an event",
+        "emcee in Bangalore",
+        "magician booking",
+        "live band booking"
       ],
       "protected": [
         "artist booking agency",
         "artist booking"
       ],
       "minWords": 500
+    },
+    "/magician-booking/": {
+      "title": "Magician Booking in India | The Show Company",
+      "description": "Magician booking across India: book a magician for a corporate event, college fest or private event. Close-up or stage magic, a shortlist in 48 hours.",
+      "h1": "Magician booking: book a magician for your event",
+      "primary": "magician booking",
+      "secondary": [
+        "book a magician",
+        "magician for an event",
+        "magician in Bangalore",
+        "magician for a corporate event",
+        "mentalist for a corporate event",
+        "stage magic",
+        "walkaround magic"
+      ],
+      "protected": [
+        "magician booking"
+      ],
+      "minWords": 450
+    },
+    "/live-band-booking/": {
+      "title": "Live Band Booking in India | The Show Company",
+      "description": "Live band booking across India: book a live band for a corporate event, college fest or private event. Acoustic or full band, a shortlist in 48 hours.",
+      "h1": "Live band booking: book a live band for your event",
+      "primary": "live band booking",
+      "secondary": [
+        "book a live band",
+        "live band for an event",
+        "live band in Bangalore",
+        "live band for a corporate event",
+        "acoustic",
+        "full band"
+      ],
+      "protected": [
+        "live band booking"
+      ],
+      "minWords": 450
     },
     "/comedian-booking-cost-india/": {
       "title": "How Much Does It Cost to Book a Comedian in India? (2026)",

@@ -15,6 +15,8 @@ const corporate: NavLink = { label: 'Corporate entertainment', href: '/corporate
 const college: NavLink = { label: 'College fests', href: '/college-fest-entertainment/' };
 const artists: NavLink = { label: 'Artist booking', href: '/artist-booking/' };
 const events: NavLink = { label: 'Event management', href: '/event-management-company-india/' };
+const magicians: NavLink = { label: 'Magician booking', href: '/magician-booking/' };
+const bands: NavLink = { label: 'Live band booking', href: '/live-band-booking/' };
 const pricing: NavLink = { label: 'Booking cost guide', href: '/comedian-booking-cost-india/' };
 const work: NavLink = { label: 'Work', href: '/work/' };
 const about: NavLink = { label: 'About', href: '/about/' };
@@ -49,7 +51,7 @@ export const site = {
     email: { label: 'contact@theshowcompany.in', href: 'mailto:contact@theshowcompany.in' },
     whatsapp: { label: 'WhatsApp', href: 'https://wa.me/917060293132' },
     instagram: { label: 'Instagram', href: 'https://www.instagram.com/the_show_company/', handle: 'the_show_company' },
-    location: 'Based in India · Operating pan-India',
+    location: 'Based in Bengaluru · Operating pan-India', // owner answer, 2026-12-12: Bengaluru base, serves any city in India,
   },
 
   nav: {
@@ -64,7 +66,7 @@ export const site = {
 
   footer: {
     groups: [
-      { title: 'Services', links: [comedy, corporate, college, artists, events, pricing] },
+      { title: 'Services', links: [comedy, corporate, college, artists, magicians, bands, events, pricing] },
       { title: 'Company', links: [home, work, about, contactPage] },
     ] as { title: string; links: NavLink[] }[],
     copyright: 'The Show Company. All Rights Reserved.',
@@ -110,7 +112,8 @@ export const nextAfter = (pathname: string): NavLink => {
 };
 
 /** The one organisation node (JSON-LD). Every page emits or references this same node; no street
-    address is public, so it is an Organization serving India, not a LocalBusiness. */
+    address is public, so it is an Organization serving India, not a LocalBusiness. The city (Bengaluru)
+    is the owner's answer of 2026-12-12; nothing finer than the city is published. */
 export const organization = {
   '@type': 'Organization',
   '@id': `${site.url}/#organization`,
@@ -127,5 +130,6 @@ export const organization = {
     email: site.contact.email.label,
     areaServed: 'IN',
   },
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
   areaServed: { '@type': 'Country', name: 'India' },
 };

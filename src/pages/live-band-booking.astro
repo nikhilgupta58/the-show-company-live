@@ -1,0 +1,159 @@
+---
+// /live-band-booking/ — one intent: book a live band for an event (keyword-opportunities-2026-12-12.md
+// rows 9 and 21). Head values: build-tools/seo-targets.json. Owner facts (2026-12-12): based in
+// Bengaluru, books across India, provides live bands. No band names, fees, show history or band
+// photographs exist, so none are written; the photograph is a generic stage of our own.
+// Promises reused from the ledger (strategy §5.4, §5.6, §5.7): 48-hour shortlist, VIGOR MENTORS
+// for sound and lighting, contracts, backup option.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import RuledList from '../components/RuledList.astro';
+import FaqItem from '../components/FaqItem.astro';
+import NextBand from '../components/NextBand.astro';
+import { photos } from '../data/photos';
+import { site, organization } from '../data/site';
+
+const path = '/live-band-booking/';
+const pageUrl = `${site.url}${path}`;
+const enquire = site.nav.cta.href;
+const h1 = 'Live band booking: book a live band for your event';
+
+const formats = [
+  { title: 'Acoustic duo or trio', text: 'Vocals with guitar, keys or percussion at conversation volume. Suits dinners, receptions and smaller rooms.' },
+  { title: 'Full band', text: 'Drums, bass, guitars, keys and vocals for a set people dance to. Suits after-parties, pro-nights and large halls.' },
+  { title: 'Covers or originals', text: 'A cover band plays songs the room already knows; an indie or original act plays its own material. Tell us which your audience wants.' },
+];
+
+const brief = [
+  { title: 'Date, city and venue', text: 'Indoor or outdoor, the room size, any sound limits or curfew the venue sets.' },
+  { title: 'Audience', text: 'How many guests, and the music they will want: Bollywood, regional, retro, rock, pop or a mix.' },
+  { title: 'Set length and slot', text: 'One set or two, background music or the headline of the night.' },
+  { title: 'Sound and budget band', text: 'Whether the venue has a sound system and stage, and a budget range so we shortlist only bands you can book.' },
+];
+
+const steps = [
+  { title: 'Shortlist', text: 'Bands that fit your brief, with fee bands and real availability, within 48 hours of your brief.' },
+  { title: 'Contract and advance', text: 'A signed performance agreement and a managed payment schedule. Cancellation terms are written in.' },
+  { title: 'Sound, stage and rider', text: 'The band’s technical rider matched to the venue, with sound and lighting through our partner VIGOR MENTORS where the venue has none.' },
+  { title: 'Show day', text: 'Load-in, sound check and a producer on call until the band leaves the stage.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I book a live band for an event?',
+    a: `Send the date, city, venue, audience size and the music you want through the <a href="${enquire}">enquiry form</a>, WhatsApp or email. We reply within 24 hours and send a shortlist of bands with fee bands and availability within 48 hours of your brief. Once you choose, we handle the contract, travel and the technical rider.`,
+  },
+  {
+    q: 'How much does it cost to book a live band?',
+    a: 'It depends on the size of the band, the length of the set, the date, the city and the sound the venue already has. We quote one written total that includes the fee, travel and production, so you can compare options honestly.',
+  },
+  {
+    q: 'Do you provide the sound system?',
+    a: 'Yes, if the venue does not have one. Sound and lighting come through our partner VIGOR MENTORS, matched to the band’s rider. If the venue has its own system, we check it against the rider before the date.',
+  },
+  {
+    q: 'Can you book a live band for a corporate event?',
+    a: 'Yes. Acoustic sets suit dinners and receptions; a full band suits after-parties and award nights. For corporate events, plan 2–4 weeks ahead for most dates and 6–8 weeks for December and financial-year-end dates. A band can also sit inside a wider line-up of <a href="/corporate-entertainment/">corporate event entertainment</a>.',
+  },
+  {
+    q: 'Do you book live bands in Bangalore and other cities?',
+    a: 'Yes. The Show Company is based in Bengaluru, so a live band in Bangalore is the simplest booking we make, and we book live bands for events in any city in India, including Delhi NCR, Mumbai, Hyderabad, Chennai, Pune and Kolkata. Travel is built into the quote.',
+  },
+];
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: 'Live Band Booking',
+    serviceType: 'Live band booking',
+    provider: organization,
+    areaServed: { '@type': 'Country', name: 'India' },
+    description: 'Live band booking across India: acoustic acts and full bands for corporate events, college fests and other events, with a written quote, a signed contract, travel and sound handled.',
+    url: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Artist booking', item: `${site.url}/artist-booking/` },
+      { '@type': 'ListItem', position: 3, name: 'Live band booking', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  },
+];
+---
+
+<Base
+  title="Live Band Booking in India | The Show Company"
+  description="Live band booking across India: book a live band for a corporate event, college fest or private event. Acoustic or full band, a shortlist in 48 hours."
+  path={path}
+  jsonLd={jsonLd}
+>
+  <Hero photo={photos.concertStageB} size="compact" ratio="3/2" ratioSmall="16/9">
+    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Artist booking', href: '/artist-booking/' }, { label: 'Live band booking' }]} />
+    <h1 slot="title">{h1}</h1>
+    <p slot="lead" class="t-lead">Live band booking for events anywhere in India. Based in Bengaluru, we find a band that fits your crowd and your venue, and sort the sound before the date.</p>
+    <Fragment slot="actions">
+      <Button href={enquire} icon="arrow-right">Request a shortlist</Button>
+      <Button href="/artist-booking/" variant="outline">All artists we book</Button>
+    </Fragment>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Which live band for your event">
+        <p class="t-lead">A live band for an event is sized to the room. Start with the format.</p>
+      </SectionHeader>
+      <RuledList items={formats} level={3} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="What to tell us">
+        <p class="t-lead">Four answers are enough for a useful shortlist.</p>
+      </SectionHeader>
+      <RuledList items={brief} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="How the booking works" />
+      <RuledList numbered items={steps} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__aside">
+        <SectionHeader stack size="h3" title="Live band booking FAQs" lead="Tell us the date, the city and the crowd.">
+          <TextLink href={enquire}>Request a shortlist</TextLink>
+        </SectionHeader>
+      </div>
+      <div class="split__main">
+        {
+          faqs.map((f) => (
+            <FaqItem question={f.q} group="band-faq">
+              <p set:html={f.a} />
+            </FaqItem>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <NextBand href="/artist-booking/" title="Artist booking" blurb="Comedians, singers, DJs, bands and anchors." />
+</Base>

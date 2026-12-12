@@ -1,6 +1,6 @@
 # The Show Company
 
-> The Show Company is a live entertainment production company based in India, specializing in stand-up comedy shows, college fests, corporate events, and large-scale auditorium productions. Founded to curate unforgettable live experiences, we handle end-to-end event production including artist booking, stage design, sound, lighting, and post-event support — pan-India.
+> The Show Company is a live entertainment production company based in Bengaluru, India, serving any city in India, specializing in stand-up comedy shows, college fests, corporate events, and large-scale auditorium productions. Founded to curate unforgettable live experiences, we handle end-to-end event production including artist booking, stage design, sound, lighting, and post-event support — pan-India.
 
 ## About
 
@@ -12,7 +12,9 @@
 - [Stand-Up Comedy Shows](https://www.theshowcompany.in/stand-up-comedy-shows/): Stand-up comedian booking and show production for club nights, college shows, corporate events and auditorium specials across India
 - [Corporate Entertainment](https://www.theshowcompany.in/corporate-entertainment/): Live entertainment for annual days, offsites, galas and client events — comedy, bands, DJs, emcees, full production
 - [College Fest Entertainment](https://www.theshowcompany.in/college-fest-entertainment/): Artist booking and production for campus fests — comedy nights, EDM nights, pro-night concerts
-- [Artist Booking](https://www.theshowcompany.in/artist-booking/): Curated artist shortlists in 48 hours — comedians, singers, DJs, bands and emcees with contracts and logistics handled
+- [Artist Booking](https://www.theshowcompany.in/artist-booking/): Curated artist shortlists in 48 hours — comedians, singers, DJs, bands, anchors and emcees, and magicians, with contracts and logistics handled
+- [Magician Booking](https://www.theshowcompany.in/magician-booking/): Book a magician for an event anywhere in India — close-up, walkaround or stage magic, with a written quote and contract
+- [Live Band Booking](https://www.theshowcompany.in/live-band-booking/): Book a live band for an event anywhere in India — acoustic acts or full bands, with sound and the technical rider handled
 - [Comedian Booking Cost Guide](https://www.theshowcompany.in/comedian-booking-cost-india/): How much it costs to book a comedian in India — fee bands by artist tier, what moves the price, realistic budget examples
 - [Event Management Company](https://www.theshowcompany.in/event-management-company-india/): Full-service event management in India — artists, production and on-ground execution for corporate events, college fests, comedy shows and auditorium productions
 - [Work](https://www.theshowcompany.in/work/): Recent shows in photographs — stand-up comedy, auditorium shows, college fests and live concerts

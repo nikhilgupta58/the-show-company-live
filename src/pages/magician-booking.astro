@@ -1,0 +1,158 @@
+---
+// /magician-booking/ — one intent: book a magician for an event (keyword-opportunities-2026-12-12.md
+// rows 1, 6, 24, 25). Head values: build-tools/seo-targets.json. Owner facts (2026-12-12): based in
+// Bengaluru, books across India, provides magicians. No performer names, fees, show history or
+// magic photographs exist, so none are written; the photograph is a generic stage of our own.
+// Promises reused from the ledger (strategy §5.4, §5.7): 48-hour shortlist, contracts, backup option.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import RuledList from '../components/RuledList.astro';
+import FaqItem from '../components/FaqItem.astro';
+import NextBand from '../components/NextBand.astro';
+import { photos } from '../data/photos';
+import { site, organization } from '../data/site';
+
+const path = '/magician-booking/';
+const pageUrl = `${site.url}${path}`;
+const enquire = site.nav.cta.href;
+const h1 = 'Magician booking: book a magician for your event';
+
+const formats = [
+  { title: 'Close-up and walkaround magic', text: 'Card, coin and borrowed-object magic performed table to table or among standing guests. Suits receptions, dinners, cocktail hours and smaller rooms.' },
+  { title: 'Stage magic show', text: 'A set performed to the whole room from a stage, with volunteers from the audience. Needs a stage, a mic and a clear sightline.' },
+  { title: 'Mentalism', text: 'Mind-reading style performance rather than tricks with props. If you want a mentalist for a corporate event, ask for it by name in your brief and we will confirm what is available for your date.' },
+];
+
+const brief = [
+  { title: 'Date, city and venue', text: 'Indoor or outdoor, the room size, and whether there is a stage.' },
+  { title: 'Audience', text: 'How many guests, roughly what ages, and which language or languages they are most comfortable in.' },
+  { title: 'Format and length', text: 'Walkaround, a stage set, or both, and how long you want the magician performing.' },
+  { title: 'Budget band', text: 'A range is enough. It lets us shortlist only magicians you can actually book.' },
+];
+
+const steps = [
+  { title: 'Shortlist', text: 'Magicians who fit your brief, with fee bands and real availability, within 48 hours of your brief.' },
+  { title: 'Contract and advance', text: 'A signed performance agreement and a managed payment schedule. Cancellation terms are written in.' },
+  { title: 'Travel and requirements', text: 'Flights, stay and ground transport if the magician travels, and their technical needs arranged with the venue.' },
+  { title: 'Show day', text: 'Timings, sound and a point of contact on the day, so the act starts when your run-of-show says it does.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I book a magician for an event?',
+    a: `Send the date, city, venue, audience size and the format you want through the <a href="${enquire}">enquiry form</a>, WhatsApp or email. We reply within 24 hours and send a shortlist of magicians with fee bands and availability within 48 hours of your brief. Once you choose, we handle the contract, the advance and any travel.`,
+  },
+  {
+    q: 'How much does magician booking cost?',
+    a: 'It depends on the format, the length of the set, the date and the city, and on whether the magician has to travel. We quote one written total that includes the fee and travel, so you can compare options before you commit.',
+  },
+  {
+    q: 'Can you book a magician for a corporate event?',
+    a: 'Yes. Walkaround magic works for receptions and dinners, and a stage set works for annual days, offsites and award nights. For corporate events, plan 2–4 weeks ahead for most dates and 6–8 weeks for December and financial-year-end dates. A magician can also sit inside a wider line-up of <a href="/corporate-entertainment/">corporate event entertainment</a>.',
+  },
+  {
+    q: 'Do you book magicians in Bangalore and other cities?',
+    a: 'Yes. The Show Company is based in Bengaluru, so a magician in Bangalore is the simplest booking we make, and we book magicians for events in any city in India, including Delhi NCR, Mumbai, Hyderabad, Chennai, Pune and Kolkata. Travel is built into the quote.',
+  },
+  {
+    q: 'What if the magician cancels?',
+    a: 'Cancellation terms are written into every contract, and for every booking we keep a backup option of comparable profile. If a cancellation happens, you get the replacement or the refund.',
+  },
+];
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: 'Magician Booking',
+    serviceType: 'Magician booking',
+    provider: organization,
+    areaServed: { '@type': 'Country', name: 'India' },
+    description: 'Magician booking across India: close-up, walkaround and stage magicians for corporate events, college fests and other events, with a written quote, a signed contract and travel handled.',
+    url: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Artist booking', item: `${site.url}/artist-booking/` },
+      { '@type': 'ListItem', position: 3, name: 'Magician booking', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  },
+];
+---
+
+<Base
+  title="Magician Booking in India | The Show Company"
+  description="Magician booking across India: book a magician for a corporate event, college fest or private event. Close-up or stage magic, a shortlist in 48 hours."
+  path={path}
+  jsonLd={jsonLd}
+>
+  <Hero photo={photos.emptyStageTruss} size="compact" ratio="3/2" ratioSmall="16/9">
+    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Artist booking', href: '/artist-booking/' }, { label: 'Magician booking' }]} />
+    <h1 slot="title">{h1}</h1>
+    <p slot="lead" class="t-lead">Magician booking for events anywhere in India. Based in Bengaluru, we find a magician who fits your audience, your room and your budget, and put the booking in writing.</p>
+    <Fragment slot="actions">
+      <Button href={enquire} icon="arrow-right">Request a shortlist</Button>
+      <Button href="/artist-booking/" variant="outline">All artists we book</Button>
+    </Fragment>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Which kind of magician for your event">
+        <p class="t-lead">A magician for an event is one of three acts. Pick by the room, not by the name.</p>
+      </SectionHeader>
+      <RuledList items={formats} level={3} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="What to tell us">
+        <p class="t-lead">Four answers are enough for a useful shortlist.</p>
+      </SectionHeader>
+      <RuledList items={brief} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="How the booking works" />
+      <RuledList numbered items={steps} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__aside">
+        <SectionHeader stack size="h3" title="Magician booking FAQs" lead="Tell us the date, the city and the audience.">
+          <TextLink href={enquire}>Request a shortlist</TextLink>
+        </SectionHeader>
+      </div>
+      <div class="split__main">
+        {
+          faqs.map((f) => (
+            <FaqItem question={f.q} group="magician-faq">
+              <p set:html={f.a} />
+            </FaqItem>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <NextBand href="/artist-booking/" title="Artist booking" blurb="Comedians, singers, DJs, bands and anchors." />
+</Base>

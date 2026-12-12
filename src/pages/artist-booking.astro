@@ -16,6 +16,7 @@ import StatLedger from '../components/StatLedger.astro';
 import TextLink from '../components/TextLink.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import FaqItem from '../components/FaqItem.astro';
+import RuledList from '../components/RuledList.astro';
 import NextBand from '../components/NextBand.astro';
 import { photos } from '../data/photos';
 import { site, nextAfter, organization } from '../data/site';
@@ -30,10 +31,20 @@ const costGuide = '/comedian-booking-cost-india/';
 
 const acts = [
   { name: 'Stand-up comedians', text: 'From rising club acts to national headliners, matched to your audience and its boundaries.', link: { href: '/stand-up-comedy-shows/', label: 'stand-up comedian booking' } },
-  { name: 'Singers and live bands', text: 'Playback, indie and cover artists for concerts, pro-nights, weddings and galas.' },
+  { name: 'Singers and live bands', text: 'Playback, indie and cover artists for concerts, pro-nights, weddings and galas.', link: { href: '/live-band-booking/', label: 'live band booking' } },
   { name: 'DJs', text: 'Club, festival and wedding DJs with their own rigs or ours, matched to the crowd you expect.' },
-  { name: 'Emcees and anchors', text: 'Bilingual hosts for award nights, town halls, fests and televised-style run-of-shows.' },
+  { name: 'Emcees and anchors', text: 'Bilingual hosts for award nights, town halls, fests and televised-style run-of-shows.', link: { href: '#anchors', label: 'anchors, emcees and hosts' } },
+  { name: 'Magicians', text: 'Close-up, walkaround and stage magicians, matched to the room and the audience.', link: { href: '/magician-booking/', label: 'magician booking' } },
   { name: 'Celebrity appearances', text: 'Headline names for milestone events, scoped honestly against your budget, under a contract we negotiate.' },
+];
+
+// Anchors, emcees and hosts (keyword-opportunities-2026-12-12.md rows 5, 7, 12). No anchor is named:
+// the roster is an owner TODO. Base city: owner answer, 2026-12-12.
+const anchorNeeds = [
+  { title: 'The run-of-show', text: 'Segments, speakers, award categories and timings. A good event anchor writes the links between them, so share it early.' },
+  { title: 'Languages', text: 'English, Hindi, a regional language, or a mix. Say which, and in what proportion.' },
+  { title: 'Tone and audience', text: 'Formal for a town hall or awards, lighter for a fest or after-party. Tell us who is in the room.' },
+  { title: 'Date, city and length', text: 'How long the host for the event is on stage, and whether rehearsal time is needed.' },
 ];
 
 const steps = [
@@ -66,6 +77,10 @@ const faqs = [
     a: `Send us the occasion, audience, city, date and budget band through the <a href="${enquire}">enquiry form</a>, WhatsApp or email. Within 48 hours you get a shortlist of 3–6 artists, with fee bands and availability. Once you pick, we negotiate the contract, manage the advance and book travel against the rider.`,
   },
   {
+    q: 'Can you book an event anchor or an emcee in Bangalore?',
+    a: 'Yes. The Show Company is based in Bengaluru, so an emcee in Bangalore is a booking we make close to home, and we book anchors, emcees and hosts for events in any city in India. Send the run-of-show, the languages and the date, and we come back with options and availability.',
+  },
+  {
     q: 'I’m an artist. How can I collaborate with The Show Company?',
     a: `We’re always looking for talented artists. Send your portfolio, showreel, and a brief introduction to <a href="${site.contact.email.href}">${site.contact.email.label}</a>. Our talent acquisition team reviews all submissions and reaches out to artists whose style aligns with our upcoming projects. We offer artist management, booking, and full production support to help artists focus on their craft while we handle the logistics.`,
   },
@@ -81,7 +96,7 @@ const jsonLd = [
     serviceType: 'Artist Booking Agency',
     provider: organization,
     areaServed: { '@type': 'Country', name: 'India' },
-    description: 'Artist booking agency in India: book an artist for corporate events, college fests and shows. Stand-up comedians, singers, DJs, live bands and emcees, with curated shortlists, written quotes, contracts, travel and rider management.',
+    description: 'Artist booking agency in India: book an artist for corporate events, college fests and shows. Stand-up comedians, singers, DJs, live bands, anchors and emcees, and magicians, with curated shortlists, written quotes, contracts, travel and rider management.',
     url: pageUrl,
   },
   {
@@ -159,6 +174,15 @@ const jsonLd = [
         <p class="dim">Need the stage, sound and lighting as well?</p>
         <TextLink href="/event-management-company-india/">Full-service event management</TextLink>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="anchors">
+    <div class="wrap">
+      <SectionHeader title="Anchors, emcees and hosts">
+        <p class="t-lead">An event anchor holds the run-of-show together: introduces speakers, fills the gaps and keeps the night on time. We book a host for an event of any size, from a town hall to an award night or a fest, in Bengaluru and across India. Tell us four things.</p>
+      </SectionHeader>
+      <RuledList items={anchorNeeds} />
     </div>
   </section>
 
