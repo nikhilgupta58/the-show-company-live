@@ -24,6 +24,7 @@ import Rule from '../components/Rule.astro';
 import Photo from '../components/Photo.astro';
 import FaqItem from '../components/FaqItem.astro';
 import NextBand from '../components/NextBand.astro';
+import EnquireBlock from '../components/EnquireBlock.astro';
 import CorporateGala from '../components/illustrations/CorporateGala.astro';
 import { site, organization } from '../data/site';
 import { photos } from '../data/photos';
@@ -240,6 +241,8 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
+  <EnquireBlock />
 
   <NextBand href={next.href} title={next.label} blurb="Comedians, singers, DJs, live bands and emcees." photo={photos.emptyStageTruss} contact />
 </Base>

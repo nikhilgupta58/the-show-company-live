@@ -207,12 +207,14 @@
         "singer for a college fest",
         "pro-night",
         "annual day",
-        "singer in Bangalore"
+        "singer in Bangalore",
+        "singer for a college pro-night",
+        "technical rider"
       ],
       "protected": [
         "singer booking"
       ],
-      "minWords": 450
+      "minWords": 700
     },
     "/dj-booking/": {
       "title": "DJ Booking in India | The Show Company",
@@ -225,12 +227,14 @@
         "DJ for an office party",
         "DJ for a college fest",
         "DJ booking price",
-        "DJ in Bangalore"
+        "DJ in Bangalore",
+        "DJ for a college pro-night",
+        "technical rider"
       ],
       "protected": [
         "DJ booking"
       ],
-      "minWords": 450
+      "minWords": 700
     },
     "/guides/": {
       "title": "Event Entertainment Guides | The Show Company",
@@ -288,7 +292,8 @@
         "fee bands",
         "stand-up comedian price list",
         "stand-up comedian rates in India",
-        "hire a comedian"
+        "hire a comedian",
+        "what changes the fee by event type"
       ],
       "protected": [
         "comedian booking cost"

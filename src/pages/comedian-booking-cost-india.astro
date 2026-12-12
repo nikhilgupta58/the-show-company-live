@@ -10,6 +10,7 @@ import Button from '../components/Button.astro';
 import TextLink from '../components/TextLink.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import FaqItem from '../components/FaqItem.astro';
+import RuledList from '../components/RuledList.astro';
 import NextBand from '../components/NextBand.astro';
 import FeeTable from '../components/pages/comedian-booking-cost-india/FeeTable.astro';
 import Fig from '../components/pages/comedian-booking-cost-india/Fig.astro';
@@ -37,6 +38,17 @@ const examples = [
   { name: 'College fest headline night', fig: '~₹2–3 lakh', suffix: 'all-in', from: 2, to: 3, text: 'A well-known touring comedian as the fest’s headline act, campus auditorium production, travel included. See <a href="/college-fest-entertainment/">college fest artist booking</a>.' },
   { name: 'Corporate annual day', fig: '~₹4–8 lakh', suffix: 'all-in', from: 4, to: 8, text: 'An established name with corporate-safe material, a 45–60 minute set, full sound and lighting at a hotel ballroom, emcee included. Typical for 300–800 person <a href="/corporate-entertainment/">corporate events</a>.' },
   { name: 'Ticketed auditorium show', fig: '₹8 lakh+', suffix: '', from: 8, to: undefined, text: 'A headliner in an 800–2,000 seat venue with full production, ticketing and promotion, priced as a revenue-sharing or flat-fee <a href="/stand-up-comedy-shows/">show production</a> deal.' },
+];
+
+// Fee by event type, in words only (competitor-teardown-2026-12-12.md §6 move 4): no figures beyond
+// the bands above. Facts are the site's own: corporate-safe material and briefing on red lines
+// (/stand-up-comedy-shows/), ballroom production and emcee (the examples above), clean or edgy is the
+// committee's call, fest-season and December calendars (the FAQ below), the office-party sound problem
+// (/guides/technical-rider-template/).
+const byEvent = [
+  { title: 'Corporate event', text: 'An annual day, an award night or a gala. The comedian is briefed on your audience, industry and red lines, and the material is kept corporate-safe. A hotel ballroom needs full sound and lighting, and an emcee often runs the evening. That briefing, that production and the established names companies tend to ask for are why the corporate annual day example above sits higher than the college fest one.', link: { href: '/corporate-entertainment/', label: 'Corporate event entertainment.' } },
+  { title: 'College fest', text: 'A touring comedian as the headline act of a fest night, on a campus auditorium stage. Clean or edgy is the committee’s call. The quote carries campus production and the comedian’s travel to the college. Saturday nights in fest season are the most contested dates, so the same comedian costs more then than on a weekday, and booking early keeps more names within your band.', link: { href: '/college-fest-entertainment/', label: 'College fest artist booking.' } },
+  { title: 'Office party', text: 'A smaller room, often a restaurant, a lounge or the office itself, and an evening built around dinner or a DJ. For a smaller room the emerging and club-circuit tier is often the right fit, and production is lighter. December is one of the most contested months. Check the sound and light before the date: a comedian on a dance-floor sound system with the lights off is a familiar office-party problem.', link: { href: '/guides/technical-rider-template/', label: 'Technical rider template.' } },
 ];
 
 // Each answer is written once and used twice: as the visible answer and as the FAQPage text.
@@ -109,6 +121,7 @@ const jsonLd = [
     <h1 slot="title">{h1}</h1>
     <p slot="statement">From <span class="gold">₹50,000</span> to <span class="gold">₹10&nbsp;lakh</span> and above.</p>
     <p slot="lead" class="t-lead">Honest budget bands from a team that has booked 100+ artists and produced 500+ shows — no <span class="keep">“price on request”</span> games.</p>
+    <p slot="lead" class="t-small dim updated">Updated <time datetime={updated.iso}>{updated.label}</time></p>
     <Fragment slot="actions"><Button href={quote} icon="arrow-right">Get a real quote</Button></Fragment>
   </Hero>
 
@@ -151,6 +164,13 @@ const jsonLd = [
     </div>
   </section>
 
+  <section class="section" id="by-event-type">
+    <div class="wrap">
+      <SectionHeader title="What changes the fee by event type" lead="The same comedian is priced differently for a corporate event, a college fest and an office party. These are the reasons, in words: the bands above still apply." />
+      <RuledList items={byEvent} level={3} />
+    </div>
+  </section>
+
   <section class="section" id="faq">
     <div class="wrap split">
       <div class="split__aside">
@@ -184,6 +204,9 @@ const jsonLd = [
   /* The quoted phrase in the hero stays on one line. */
   .keep {
     white-space: nowrap;
+  }
+  .updated {
+    margin-block-start: var(--s-3);
   }
 
   /* Three budgets on a broken hairline: the scenario, then its figure in gold on its own line.

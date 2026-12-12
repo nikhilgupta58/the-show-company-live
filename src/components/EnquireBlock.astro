@@ -1,0 +1,26 @@
+---
+// The enquiry on a money page (competitor-teardown-2026-12-12.md §6 move 3): /contact/'s booking form,
+// unchanged (same EmailJS service and template, field names, ids and generate_lead event, via
+// EnquiryForm compact), without the general-query tab. Once per page: the form's ids are fixed.
+// No city field: the booking template has none, and a new field would not reach the email until the
+// EmailJS template is changed (owner action).
+import SectionHeader from './SectionHeader.astro';
+import EnquiryForm from './EnquiryForm.astro';
+---
+
+<section class="section" id="enquire">
+  <div class="wrap split">
+    <div class="split__aside">
+      <SectionHeader
+        stack
+        size="h3"
+        id="form-booking-heading"
+        title="Tell us your date and the act you want"
+        lead="We reply within 24 hours, and send a shortlist with real availability within 48 hours of your brief."
+      />
+    </div>
+    <div class="split__main">
+      <EnquiryForm compact />
+    </div>
+  </div>
+</section>

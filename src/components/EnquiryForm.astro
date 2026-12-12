@@ -21,6 +21,14 @@ import Field from './Field.astro';
 import Button from './Button.astro';
 import { site } from '../data/site';
 
+// compact: the booking form alone (no tabs, no general-query form), for EnquireBlock on the money
+// pages. The page supplies the heading with id="form-booking-heading", which names the form.
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const Wrap = compact ? 'div' : Tabs;
+const Panel = compact ? 'div' : TabPanel;
 const { contact } = site;
 // The failure note is written by enquiry.ts from these attributes when a send fails, so no
 // text sits hidden in the page until then.
@@ -39,9 +47,9 @@ const subjects = [
 ---
 
 <div class="enquiry" data-dock-away>
-  <Tabs label="What would you like to do?">
-    <TabPanel id="form-booking" label="Book a Show / Artist">
-      <p class="enquiry__intro dim">Fill this form to enquire about artist availability and pricing.</p>
+  <Wrap {...(compact ? {} : { label: 'What would you like to do?' })}>
+    <Panel {...(compact ? {} : { id: 'form-booking', label: 'Book a Show / Artist' })}>
+      {!compact && <p class="enquiry__intro dim">Fill this form to enquire about artist availability and pricing.</p>}
       <form class="form" id="booking-form" data-enquiry="booking" aria-labelledby="form-booking-heading">
         <div class="form__grid">
           <Field id="bk-name" name="name" label="Your Name *" required placeholder="Enter Your Name" autocomplete="name" />
@@ -67,9 +75,9 @@ const subjects = [
         <p class="form__status t-small" data-form-status role="status" aria-live="polite"></p>
         <div class="form__fallback" data-form-fallback role="alert" tabindex="-1" hidden data-lead="That did not send." data-text="Your details are still in the form. Try again, or reach us directly:" data-routes={routes}></div>
       </form>
-    </TabPanel>
+    </Panel>
 
-    <TabPanel id="form-query" label="General Query" heading="Customer Query">
+    {!compact && <TabPanel id="form-query" label="General Query" heading="Customer Query">
       <form class="form" id="query-form" data-enquiry="query" aria-labelledby="form-query-heading">
         <div class="form__grid">
           <Field id="q-name" name="name" label="Name *" required placeholder="Enter Name" autocomplete="name" />
@@ -93,8 +101,8 @@ const subjects = [
         <p class="form__status t-small" data-form-status role="status" aria-live="polite"></p>
         <div class="form__fallback" data-form-fallback role="alert" tabindex="-1" hidden data-lead="That did not send." data-text="Your message is still in the form. Try again, or reach us directly:" data-routes={routes}></div>
       </form>
-    </TabPanel>
-  </Tabs>
+    </TabPanel>}
+  </Wrap>
 
   <noscript>
     <p class="t-small" style="margin-top:1.5rem;color:var(--gold-100)">

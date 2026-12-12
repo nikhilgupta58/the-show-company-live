@@ -17,6 +17,7 @@ import TextLink from '../components/TextLink.astro';
 import FaqItem from '../components/FaqItem.astro';
 import RuledList from '../components/RuledList.astro';
 import NextBand from '../components/NextBand.astro';
+import EnquireBlock from '../components/EnquireBlock.astro';
 import StandupStage from '../components/illustrations/StandupStage.astro';
 import { photos } from '../data/photos';
 import { site, nextAfter, organization } from '../data/site';
@@ -284,6 +285,8 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
+  <EnquireBlock />
 
   <NextBand href={next.href} title={next.label} blurb="Line-ups for annual days, offsites and galas." />
 </Base>

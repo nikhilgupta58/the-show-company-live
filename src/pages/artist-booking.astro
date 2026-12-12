@@ -18,6 +18,7 @@ import SectionHeader from '../components/SectionHeader.astro';
 import FaqItem from '../components/FaqItem.astro';
 import RuledList from '../components/RuledList.astro';
 import NextBand from '../components/NextBand.astro';
+import EnquireBlock from '../components/EnquireBlock.astro';
 import { photos } from '../data/photos';
 import { site, nextAfter, organization } from '../data/site';
 // The H1's punchline word is italic and above the fold: preload that face so it does not swap in late.
@@ -244,6 +245,8 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
+  <EnquireBlock />
 
   <NextBand href={next.href} title={next.label} blurb="Artists, production and crew, run as one team." photo={photos.ledMandalaWall} />
 </Base>

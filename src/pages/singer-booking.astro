@@ -16,6 +16,7 @@ import RuledList from '../components/RuledList.astro';
 import FaqItem from '../components/FaqItem.astro';
 import ActLinks from '../components/ActLinks.astro';
 import NextBand from '../components/NextBand.astro';
+import EnquireBlock from '../components/EnquireBlock.astro';
 import { photos } from '../data/photos';
 import { site, organization } from '../data/site';
 
@@ -42,6 +43,15 @@ const steps = [
   { title: 'Contract and advance', text: 'A signed performance agreement and a managed payment schedule. Cancellation terms are written in.' },
   { title: 'Sound and rider', text: 'The singer’s technical rider matched to the venue, with sound and lighting through our partner VIGOR MENTORS where the venue has none.' },
   { title: 'Show day', text: 'Sound check, timings and a point of contact on the day, so the set starts when your run-of-show says it does.' },
+];
+
+// The handover, from /guides/technical-rider-template/ (singer column and the organiser's checklist).
+const rider = [
+  { title: 'Microphones and inputs', text: 'A vocal mic each for the singer and any backing vocalist, a playback line for backing tracks, and one input per accompanying musician.' },
+  { title: 'Monitors', text: 'One or more facing the singer and each musician, so they can hear themselves over the room.' },
+  { title: 'Light and power', text: 'Front light plus a wash for the stage, and power at each instrument position.' },
+  { title: 'Every line marked', text: 'The venue has it, it will be hired in, or a substitute is agreed with the singer’s side. The answers go into the one signed agreement.' },
+  { title: 'Sound check and contacts', text: 'A sound check time fixed before doors, and one technical contact each for the singer, the venue and you.' },
 ];
 
 const faqs = [
@@ -126,6 +136,27 @@ const jsonLd = [
     </div>
   </section>
 
+  <section class="section" id="office-party-singer">
+    <div class="wrap">
+      <SectionHeader title="A singer for an office party" />
+      <div class="prose measure">
+        <p>At an office party or an annual day, a singer works in one of two places in the evening: on tracks or acoustic through dinner, or as the headline set after it. Tell us which, how long the set runs, and when it starts in your run-of-show.</p>
+        <p>The music is Bollywood, retro and regional, with the songs the room will expect. Once you choose a singer, the set list is agreed before the date, so the songs your room asks for are in it. A singer can share the evening with a <a href="/stand-up-comedy-shows/">comedian</a>, who needs a seated, listening room, and a <a href="/dj-booking/">DJ</a> for the after-party.</p>
+        <p>For corporate events, plan 2–4 weeks ahead for most dates and 6–8 weeks for December and financial-year-end dates.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="college-pro-night-singer">
+    <div class="wrap">
+      <SectionHeader title="A singer for a college pro-night" />
+      <div class="prose measure">
+        <p>A playback or indie singer is the usual marquee act of a fest pro-night, on a full stage with sound and lights. Decide early whether the singer performs on tracks or with musicians: it changes the stage, the sound and the travel in the quote. With a full band behind them, it is a <a href="/live-band-booking/">live band booking</a>, and the band’s rider and stage plot come with the shortlist.</p>
+        <p>Send your fest dates, expected footfall and budget band, and book 1–3 months ahead, because artist calendars for fest season fill early. For the stage, sound and lights produced too, see <a href="/college-fest-entertainment/">college fest artist booking</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <SectionHeader title="What to tell us" />
@@ -137,6 +168,14 @@ const jsonLd = [
     <div class="wrap">
       <SectionHeader title="How the booking works" />
       <RuledList numbered items={steps} />
+    </div>
+  </section>
+
+  <section class="section" id="rider">
+    <div class="wrap">
+      <SectionHeader title="The singer’s rider and the sound handover" lead="What the venue or sound vendor needs to know before the date." />
+      <RuledList items={rider} />
+      <p class="rider__more"><TextLink href="/guides/technical-rider-template/">Technical rider template</TextLink></p>
     </div>
   </section>
 
@@ -159,7 +198,15 @@ const jsonLd = [
     </div>
   </section>
 
+  <EnquireBlock />
+
   <ActLinks current={path} />
 
   <NextBand href="/artist-booking/" title="Artist booking" blurb="Comedians, singers, DJs, bands and anchors." />
 </Base>
+
+<style>
+  .rider__more {
+    margin-block-start: var(--s-5);
+  }
+</style>
