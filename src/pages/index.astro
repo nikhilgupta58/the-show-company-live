@@ -61,6 +61,18 @@ const routes = [
     text: 'Comedians, singers, DJs, bands and emcees: real availability, real prices.',
   },
   {
+    kicker: 'Office parties to pro-nights',
+    name: 'Singer booking',
+    href: '/singer-booking/',
+    text: 'On tracks, acoustic or with a band, matched to your room and audience.',
+  },
+  {
+    kicker: 'Office parties to DJ nights',
+    name: 'DJ booking',
+    href: '/dj-booking/',
+    text: 'With or without sound, matched to your crowd and your venue.',
+  },
+  {
     kicker: 'Close-up or on stage',
     name: 'Magician booking',
     href: '/magician-booking/',
@@ -74,7 +86,7 @@ const routes = [
   },
   {
     kicker: 'The whole event',
-    name: 'Full-service event management',
+    name: 'Event management company',
     href: '/event-management-company-india/',
     text: 'One team for the artists, the production and the on-ground crew.',
   },
@@ -123,7 +135,7 @@ const faqs = [
   },
   {
     q: 'What does it cost to book a show?',
-    a: 'It depends on the artist, the date, the city and the format. Fees depend on the act, the date, the city and travel, and you get one written quote within 48 hours of your brief. For comedians, our <a href="/comedian-booking-cost-india/">booking cost guide</a> explains what moves the price.',
+    a: 'It depends on the artist, the date, the city, the format and travel, and you get one written quote within 48 hours of your brief. For comedians, our <a href="/comedian-booking-cost-india/">booking cost guide</a> explains what moves the price.',
   },
   {
     q: 'What cities do you operate in?',
@@ -155,17 +167,17 @@ const jsonLd = [
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Live Entertainment Services',
-      // Names and pages as the "Who is the show for?" rows show them (Auditorium shows: homepage copy, no page of its own).
+      // The services the "Who is the show for?" rows link to, in the same order (the cost guide row is a guide, not a service).
       itemListElement: [
-        ['Stand-up comedy shows', '/stand-up-comedy-shows/'],
-        ['College fest entertainment', '/college-fest-entertainment/'],
         ['Corporate entertainment', '/corporate-entertainment/'],
-        ['Auditorium shows'],
+        ['College fest entertainment', '/college-fest-entertainment/'],
+        ['Stand-up comedy shows', '/stand-up-comedy-shows/'],
         ['Artist booking', '/artist-booking/'],
-        ['Magician booking', '/magician-booking/'],
-        ['Live band booking', '/live-band-booking/'],
         ['Singer booking', '/singer-booking/'],
         ['DJ booking', '/dj-booking/'],
+        ['Magician booking', '/magician-booking/'],
+        ['Live band booking', '/live-band-booking/'],
+        ['Event management', '/event-management-company-india/'],
         ['Brand collaboration'],
       ].map(([name, href]) => ({
         '@type': 'Offer',

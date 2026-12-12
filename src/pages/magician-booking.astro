@@ -36,7 +36,7 @@ const brief = [
 ];
 
 const steps = [
-  { title: 'Shortlist', text: 'Magicians who fit your brief, with fee bands and real availability, within 48 hours of your brief.' },
+  { title: 'Shortlist and set length', text: 'Magicians who fit your brief, with how long each performs walkaround or a stage set, and real availability, within 48 hours of your brief.' },
   { title: 'Contract and advance', text: 'A signed performance agreement and a managed payment schedule. Cancellation terms are written in.' },
   { title: 'Travel and requirements', text: 'Flights, stay and ground transport if the magician travels, and their technical needs arranged with the venue.' },
   { title: 'Show day', text: 'Timings, sound and a point of contact on the day, so the act starts when your run-of-show says it does.' },
@@ -57,7 +57,7 @@ const faqs = [
   },
   {
     q: 'Do you book magicians in Bangalore and other cities?',
-    a: 'Yes. The Show Company is based in Bengaluru, so a magician in Bangalore is the simplest booking we make, and we book magicians for events in any city in India, including Delhi NCR, Mumbai, Hyderabad, Chennai, Pune and Kolkata. Travel is built into the quote.',
+    a: 'Yes. The Show Company is based in Bengaluru, so a magician in Bangalore is close to home, and we book magicians for events in any city in India. For a date out of town, the quote is built on the format and its length, walkaround through dinner or one stage set, plus the magician’s travel.',
   },
   {
     q: 'What if the magician cancels?',
@@ -122,9 +122,7 @@ const jsonLd = [
 
   <section class="section">
     <div class="wrap">
-      <SectionHeader title="What to tell us">
-        <p class="t-lead">Four answers are enough for a useful shortlist.</p>
-      </SectionHeader>
+      <SectionHeader title="What to tell us" />
       <RuledList items={brief} />
     </div>
   </section>

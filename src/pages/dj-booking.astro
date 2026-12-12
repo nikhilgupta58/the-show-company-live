@@ -38,7 +38,7 @@ const brief = [
 ];
 
 const steps = [
-  { title: 'Shortlist', text: 'DJs who fit your brief, with fee bands and real availability, within 48 hours of your brief.' },
+  { title: 'Shortlist and rig', text: 'DJs who fit your brief and your crowd, each noting whether they bring their own rig or play on the venue’s console and sound, with real availability, within 48 hours of your brief.' },
   { title: 'Contract and advance', text: 'A signed performance agreement and a managed payment schedule. Cancellation terms are written in.' },
   { title: 'Rig, sound and rider', text: 'The DJ’s own rig or ours, matched to the venue, with sound and lighting through our partner VIGOR MENTORS where the venue has none.' },
   { title: 'Show day', text: 'Load-in, sound check and a point of contact on the day, so the set starts when your run-of-show says it does.' },
@@ -67,7 +67,7 @@ const faqs = [
   },
   {
     q: 'Do you book DJs in Bangalore and other cities?',
-    a: 'Yes. The Show Company is based in Bengaluru, so a DJ in Bangalore is the simplest booking we make, and we book DJs for events in any city in India, including Delhi NCR, Mumbai, Hyderabad, Chennai, Pune and Kolkata. Travel is built into the quote.',
+    a: 'Yes. The Show Company is based in Bengaluru, so a DJ in Bangalore is close to home, and we book DJs for events in any city in India. For a date out of town, we settle before the quote whether the DJ travels with their own rig or takes over the venue’s console, so travel and equipment are priced once.',
   },
 ];
 const plain = (html: string) => html.replace(/<[^>]+>/g, '');
@@ -128,9 +128,7 @@ const jsonLd = [
 
   <section class="section">
     <div class="wrap">
-      <SectionHeader title="What to tell us">
-        <p class="t-lead">Four answers are enough for a useful shortlist.</p>
-      </SectionHeader>
+      <SectionHeader title="What to tell us" />
       <RuledList items={brief} />
     </div>
   </section>

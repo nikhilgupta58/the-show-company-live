@@ -48,6 +48,14 @@ const anchorNeeds = [
   { title: 'Date, city and length', text: 'How long the host for the event is on stage, and whether rehearsal time is needed.' },
 ];
 
+// What to send us: the brief from the "How do I book an artist" FAQ and the "specific artist" FAQ, as a list.
+const brief = [
+  { title: 'The occasion and the audience', text: 'Office party, annual day, college fest, launch or private event, and who will be in the room.' },
+  { title: 'City, date and set length', text: 'Where and when, and how long the artist is on stage.' },
+  { title: 'Your budget band', text: 'A range is enough. We quote fee, travel and production as one total.' },
+  { title: 'Any artist you have in mind', text: 'Name them and we come back with their real availability, or comparable artists if they are out of reach.' },
+];
+
 const steps = [
   { name: 'Curated shortlist', text: '3–6 artists that fit your brief, with honest fee bands and real availability, within 48 hours.' },
   { name: 'Contract and advance', text: 'A signed performance agreement and a managed payment schedule. No handshake deals.' },
@@ -146,6 +154,16 @@ const jsonLd = [
     />
   </Hero>
 
+  <section class="section" id="what-an-agency-does">
+    <div class="wrap">
+      <SectionHeader title="What does an artist booking agency do?">
+        <p class="t-lead">An artist booking agency finds the performer who fits your event, confirms their real availability and fee, and puts the booking under a written contract. Call it an artist booking agency, an artist booking company or a booking agent: the job is the same. We do it for comedians, singers, DJs, live bands, emcees and magicians across India, then manage the advance, travel and the artist’s rider through to show day. For weddings and private events we provide the artist only.</p>
+      </SectionHeader>
+      <h3 class="t-h4 brief__title">What to send us</h3>
+      <RuledList items={brief} />
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap who">
       <div class="who__head">
@@ -173,7 +191,7 @@ const jsonLd = [
       </ul>
       <div class="door" data-reveal>
         <p class="dim">Need the stage, sound and lighting as well?</p>
-        <TextLink href="/event-management-company-india/">Full-service event management</TextLink>
+        <TextLink href="/event-management-company-india/">Our event management company</TextLink>
       </div>
     </div>
   </section>
@@ -189,7 +207,7 @@ const jsonLd = [
 
   <section class="section">
     <div class="wrap">
-      <SectionHeader title={'What\u00a0a\u00a0booking includes'}>
+      <SectionHeader title={'How\u00a0artist\u00a0booking\u00a0works'}>
         <p class="t-lead redline" data-redline>
           Artist booking in India usually means <s class="rl">unverified manager numbers<span class="rl__line" aria-hidden="true"></span></s>, <s class="rl">quotes that inflate<span class="rl__line" aria-hidden="true"></span></s> and <s class="rl">no contract until show week<span class="rl__line" aria-hidden="true"></span></s>. <span class="redline__turn">We work differently.</span>
         </p>
@@ -234,6 +252,9 @@ const jsonLd = [
   /* The H1 is one string for search ("Artist booking agency: the artist you want, confirmed"): the
      keyword as the system's kicker (.t-kicker, tracked for sentence case), the promise at display
      size with its first letter capitalised by CSS, and "confirmed" in the punchline italic. */
+  .brief__title {
+    margin-block: var(--s-6) var(--s-4);
+  }
   .ab-h1__kicker {
     display: block;
     margin-block-end: var(--s-4);

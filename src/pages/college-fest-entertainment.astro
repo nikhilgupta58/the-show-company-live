@@ -55,8 +55,8 @@ const promises: { name: string; text: string; link?: InlineLink }[] = [
   { name: 'Paperwork your dean will sign', text: 'Written quotes, GST invoices and signed artist contracts: everything your admin office needs to release funds.' },
   {
     name: 'Honest budget bands',
-    text: 'We tell you upfront what your budget genuinely gets, and where a sponsor tie-in can stretch it further. Start with what an artist, singer or DJ costs.',
-    link: { text: 'what an artist, singer or DJ costs', href: costGuide },
+    text: 'We tell you upfront what your budget genuinely gets, and where a sponsor tie-in can stretch it further. Start with what a comedian costs.',
+    link: { text: 'what a comedian costs', href: costGuide },
   },
   { name: 'No last-minute ghosting', text: 'Confirmed artists, backup plans and a producer on campus on show day. Your fest doesn’t rest on one phone number.' },
 ];
@@ -94,12 +94,6 @@ const faqs: { q: string; a: string; link?: InlineLink }[] = [
     q: 'What are some ideas for college fest entertainment?',
     a: 'Start from the nights we produce: a comedy night with a headline stand-up comedian, an EDM night with DJs and a festival-grade rig, and a pro-night with singers or a live band as your marquee act, with anchors to run the stage in between. DJs are made for closing a fest; the pro-night is where your biggest name belongs. If you want one crew across every day, we run full fest production too: stage, barricading, sound, lighting and show-calling. Tell us your footfall and budget, and we’ll suggest the mix of artists for your college fest.',
     link: { text: 'a live band', href: '/live-band-booking/' },
-  },
-  {
-    // Founder (2026-12-12): singers and DJs for college fests lead. The DJ night links /dj-booking/ above.
-    q: 'Can you book a singer for our college fest?',
-    a: 'Yes. A playback or indie singer is the usual marquee act of a pro-night, on tracks, acoustic or fronting a band. Send your fest dates, footfall and budget, and see singer booking for how it works.',
-    link: { text: 'singer booking', href: '/singer-booking/' },
   },
   {
     q: 'When is college fest season in India?',
@@ -166,7 +160,7 @@ const jsonLd = [
     <p slot="lead" class="t-lead">College event entertainment for your annual fest: comedians, EDM nights, singers and live bands. Fest calendars fill months ahead, so book artists for college fest season early.</p>
     <Fragment slot="actions">
       <Button href={site.nav.cta.href} icon="arrow-right">Plan your fest</Button>
-      <Button href={costGuide} variant="outline">What an artist, singer or DJ costs</Button>
+      <Button href={costGuide} variant="outline">What a comedian costs</Button>
     </Fragment>
     <StatLedger
       slot="proof"
