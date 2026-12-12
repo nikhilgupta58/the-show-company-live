@@ -1,0 +1,23 @@
+---
+// One line that links an act-type booking page to every other act page and to the cost guide
+// (docs/redesign-2.0/seo/act-types-2026-12-12.md, step 4). The current page is left out.
+import { actPages } from '../data/site';
+
+const { current } = Astro.props as { current: string };
+const others = actPages.filter((p) => p.href !== current);
+// Mid-sentence text: "Stand-up comedy" reads as the act; other labels lose their capital ("DJ" keeps its).
+const text = (p: { label: string; href: string }) =>
+  p.href === '/stand-up-comedy-shows/' ? 'comedian booking' : p.label.replace(/^[A-Z][a-z]/, (m) => m.toLowerCase());
+---
+
+<section class="section">
+  <div class="wrap">
+    <p class="dim">
+      More than one act on the bill? We also handle
+      {others.map((p, i) => (
+        <Fragment>{i === 0 ? ' ' : i === others.length - 1 ? ' and ' : ', '}<a class="link" href={p.href}>{text(p)}</a></Fragment>
+      ))}
+      for the same event. What moves an artist’s fee is in our <a class="link" href="/comedian-booking-cost-india/">booking cost guide</a>.
+    </p>
+  </div>
+</section>

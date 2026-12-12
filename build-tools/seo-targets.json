@@ -139,7 +139,10 @@
         "host for an event",
         "emcee in Bangalore",
         "magician booking",
-        "live band booking"
+        "live band booking",
+        "singer booking",
+        "DJ booking",
+        "dancer booking"
       ],
       "protected": [
         "artist booking agency",
@@ -181,6 +184,61 @@
       ],
       "protected": [
         "live band booking"
+      ],
+      "minWords": 450
+    },
+    "/singer-booking/": {
+      "title": "Singer Booking for Events in India | The Show Company",
+      "description": "Singer booking across India: book a singer for an office party, corporate event or college fest. On tracks, acoustic or with a band, a shortlist in 48 hours.",
+      "h1": "Singer booking: book a singer for your office party, corporate event or college fest",
+      "primary": "singer booking",
+      "secondary": [
+        "book a singer for an event",
+        "singer for an event",
+        "singer for an office party",
+        "singer for a college fest",
+        "pro-night",
+        "annual day",
+        "singer in Bangalore"
+      ],
+      "protected": [
+        "singer booking"
+      ],
+      "minWords": 450
+    },
+    "/dj-booking/": {
+      "title": "DJ Booking in India | The Show Company",
+      "description": "DJ booking across India: book a DJ for an office party, corporate event or college fest. With or without sound, a shortlist in 48 hours.",
+      "h1": "DJ booking: book a DJ for your event",
+      "primary": "DJ booking",
+      "secondary": [
+        "book a DJ",
+        "DJ for an event",
+        "DJ for an office party",
+        "DJ for a college fest",
+        "DJ booking price",
+        "DJ in Bangalore",
+        "EDM night"
+      ],
+      "protected": [
+        "DJ booking"
+      ],
+      "minWords": 450
+    },
+    "/dancer-booking/": {
+      "title": "Dancer Booking: Dancers & Dance Troupes | The Show Company",
+      "description": "Dancer booking across India: book dancers or a dance troupe for a corporate event, annual day, launch or college fest. A shortlist in 48 hours.",
+      "h1": "Dancer booking: book dancers or a dance troupe for your event",
+      "primary": "dancer booking",
+      "secondary": [
+        "dance troupe",
+        "book dancers",
+        "dancers for an event",
+        "dancers for a corporate event",
+        "sangeet"
+      ],
+      "protected": [
+        "dancer booking"
       ],
       "minWords": 450
     },

@@ -1,0 +1,167 @@
+---
+// /singer-booking/ — one intent: book a singer for an office party, corporate event or college fest
+// (act-types-2026-12-12.md: "singer booking" 170, KD 0, commercial; "singer for event" 140; "book singer
+// for event" 90, Dec–Mar 90–170 vs 20 in mid-year). Founder (2026-12-12): singers are a primary act;
+// lead with office party, corporate and college fest; weddings and private events are artist-only; no
+// fee ranges. Same pattern as /magician-booking/. No singer names, fees, show history or singer
+// photographs exist, so none are written; the photograph is an audience of our own. A singer fronting
+// a full band is sent to /live-band-booking/ so the two pages do not compete.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import RuledList from '../components/RuledList.astro';
+import FaqItem from '../components/FaqItem.astro';
+import ActLinks from '../components/ActLinks.astro';
+import NextBand from '../components/NextBand.astro';
+import { photos } from '../data/photos';
+import { site, organization } from '../data/site';
+
+const path = '/singer-booking/';
+const pageUrl = `${site.url}${path}`;
+const enquire = site.nav.cta.href;
+const h1 = 'Singer booking: book a singer for your office party, corporate event or college fest';
+
+const formats = [
+  { title: 'Office party and corporate singer', text: 'Bollywood, retro and regional sets for a year-end office party, an annual day, an award night or a client dinner. On tracks or acoustic through dinner, or a headline set after it.' },
+  { title: 'College fest singer', text: 'A playback or indie singer as the marquee act of a pro-night, on a full stage with sound and lights. With a full band behind them, it is a live band booking.' },
+  { title: 'Weddings and private events', text: 'A singer for a sangeet, a reception or a house party. Here we provide the artist only, not catering, decor or event management.' },
+];
+
+const brief = [
+  { title: 'Occasion and room', text: 'An office party, an annual day, a fest pro-night or a dinner, and how many guests.' },
+  { title: 'Language and music', text: 'Bollywood, regional, retro, indie or a mix, and the songs the room will expect.' },
+  { title: 'Tracks, acoustic or band', text: 'A singer on backing tracks, an acoustic set with one or two musicians, or a singer fronting a full band.' },
+  { title: 'Date, city and budget band', text: 'When and where, how long the set runs, and a budget range so we shortlist only singers you can book.' },
+];
+
+const steps = [
+  { title: 'Shortlist', text: 'Singers who fit your brief, with fee bands and real availability, within 48 hours of your brief.' },
+  { title: 'Contract and advance', text: 'A signed performance agreement and a managed payment schedule. Cancellation terms are written in.' },
+  { title: 'Sound and rider', text: 'The singer’s technical rider matched to the venue, with sound and lighting through our partner VIGOR MENTORS where the venue has none.' },
+  { title: 'Show day', text: 'Sound check, timings and a point of contact on the day, so the set starts when your run-of-show says it does.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I book a singer for an event?',
+    a: `Send the occasion, the date, city, venue, audience size and the music you want through the <a href="${enquire}">enquiry form</a>, WhatsApp or email. We reply within 24 hours and send a shortlist of singers with fee bands and availability within 48 hours of your brief. Once you choose, we handle the contract, travel and the technical rider.`,
+  },
+  {
+    q: 'How much does singer booking cost?',
+    a: 'It depends on the singer’s profile, the length of the set, tracks or live musicians, the date, the city and travel. We quote one written total that includes the fee, travel and sound, so you can compare options before you commit.',
+  },
+  {
+    q: 'Can you book a singer for an office party or a corporate event?',
+    a: 'Yes. A singer suits a year-end office party, an annual day, an award night or a client dinner, and can share the evening with a <a href="/stand-up-comedy-shows/">comedian</a> and a <a href="/dj-booking/">DJ</a> for the after-party. For corporate events, plan 2–4 weeks ahead for most dates and 6–8 weeks for December and financial-year-end dates. See also <a href="/corporate-entertainment/">corporate event entertainment</a>.',
+  },
+  {
+    q: 'Can you book a singer for a college fest?',
+    a: 'Yes. A singer is the usual marquee act of a fest pro-night. Send your fest dates, expected footfall and budget band, and book 1–3 months ahead, because artist calendars for fest season fill early. If you want the stage, sound and lights produced too, see <a href="/college-fest-entertainment/">college fest artist booking</a>; for a singer with a full band, see <a href="/live-band-booking/">live band booking</a>.',
+  },
+  {
+    q: 'Do you book singers for weddings and private events?',
+    a: 'Yes, as the artist only. We book and contract the singer and handle their travel and rider; catering, decor and event management are not part of the booking.',
+  },
+  {
+    q: 'Do you book singers in Bangalore and other cities?',
+    a: 'Yes. The Show Company is based in Bengaluru, so a singer in Bangalore is the simplest booking we make, and we book singers for events in any city in India, including Delhi NCR, Mumbai, Hyderabad, Chennai, Pune and Kolkata. Travel is built into the quote.',
+  },
+];
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: 'Singer Booking',
+    serviceType: 'Singer booking',
+    provider: organization,
+    areaServed: { '@type': 'Country', name: 'India' },
+    description: 'Singer booking across India: singers for office parties, corporate events and college fest pro-nights, on tracks, acoustic or with a band, with a written quote and a signed contract. For weddings and private events, the artist only.',
+    url: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Artist booking', item: `${site.url}/artist-booking/` },
+      { '@type': 'ListItem', position: 3, name: 'Singer booking', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  },
+];
+---
+
+<Base
+  title="Singer Booking for Events in India | The Show Company"
+  description="Singer booking across India: book a singer for an office party, corporate event or college fest. On tracks, acoustic or with a band, a shortlist in 48 hours."
+  path={path}
+  jsonLd={jsonLd}
+>
+  <Hero photo={photos.collegeTentAudience} size="compact" ratio="3/2" ratioSmall="16/9">
+    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Artist booking', href: '/artist-booking/' }, { label: 'Singer booking' }]} />
+    <h1 slot="title">{h1}</h1>
+    <p slot="lead" class="t-lead">Singer booking for events anywhere in India. Based in Bengaluru, we find a singer who fits your room, your audience and your budget, sort the sound, and put the booking in writing.</p>
+    <Fragment slot="actions">
+      <Button href={enquire} icon="arrow-right">Request a shortlist</Button>
+      <Button href="/artist-booking/" variant="outline">All artists we book</Button>
+    </Fragment>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Which kind of singer for your event">
+        <p class="t-lead">A singer for an event does one of three jobs. Pick by the room and the hour.</p>
+      </SectionHeader>
+      <RuledList items={formats} level={3} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="What to tell us">
+        <p class="t-lead">Four answers are enough for a useful shortlist.</p>
+      </SectionHeader>
+      <RuledList items={brief} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="How the booking works" />
+      <RuledList numbered items={steps} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__aside">
+        <SectionHeader stack size="h3" title="Singer booking FAQs" lead="Tell us the date, the room and the music.">
+          <TextLink href={enquire}>Request a shortlist</TextLink>
+        </SectionHeader>
+      </div>
+      <div class="split__main">
+        {
+          faqs.map((f) => (
+            <FaqItem question={f.q} group="singer-faq">
+              <p set:html={f.a} />
+            </FaqItem>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ActLinks current={path} />
+
+  <NextBand href="/artist-booking/" title="Artist booking" blurb="Comedians, singers, DJs, bands and anchors." />
+</Base>

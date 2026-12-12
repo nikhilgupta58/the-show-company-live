@@ -1,0 +1,167 @@
+---
+// /dj-booking/ — one intent: book a DJ for an event (act-types-2026-12-12.md: "dj booking" 880, KD 0,
+// commercial; "dj for event" 170; "dj booking price" 390 answered in FAQ 2, not a page of its own).
+// Same pattern as /magician-booking/. Founder (2026-12-12): DJs are a primary act; lead with office party,
+// corporate and college fest; weddings and private events are artist-only; no fee ranges. No DJ names, fees, fee bands, show history or DJ photographs
+// exist, so none are written; the photograph is a stage of our own. Claims reused from the site:
+// DJs "with their own rigs or ours" (/artist-booking/), EDM and DJ nights (/college-fest-entertainment/),
+// sound and lighting through VIGOR MENTORS, 48-hour shortlist, contracts, backup option.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import RuledList from '../components/RuledList.astro';
+import FaqItem from '../components/FaqItem.astro';
+import ActLinks from '../components/ActLinks.astro';
+import NextBand from '../components/NextBand.astro';
+import { photos } from '../data/photos';
+import { site, organization } from '../data/site';
+
+const path = '/dj-booking/';
+const pageUrl = `${site.url}${path}`;
+const enquire = site.nav.cta.href;
+const h1 = 'DJ booking: book a DJ for your event';
+
+const formats = [
+  { title: 'Office party and corporate DJ', text: 'Bollywood, Punjabi, commercial and retro sets read to the floor. Suits a year-end office party, the after-party of an annual day, an offsite evening or a client dinner.' },
+  { title: 'College fest DJ night', text: 'A headline DJ or EDM night on a full stage with lights, to close a college fest. Needs a stage, a proper sound system and a crowd barrier for large audiences.' },
+  { title: 'Weddings and private parties', text: 'A DJ for a sangeet, a reception or a house party. Here we provide the artist only, not catering, decor or event management.' },
+];
+
+const brief = [
+  { title: 'Date, city and venue', text: 'Indoor or outdoor, the room size, and any sound limit or curfew the venue sets.' },
+  { title: 'Audience and music', text: 'How many guests, roughly what ages, and the music they will want: Bollywood, Punjabi, commercial, EDM, retro or a mix.' },
+  { title: 'Hours and slot', text: 'How many hours the DJ for the event plays, and when: through dinner, after the show, or as the headline.' },
+  { title: 'Sound and budget band', text: 'Whether the venue has a sound system and console or the DJ should bring the rig, and a budget range so we shortlist only DJs you can book.' },
+];
+
+const steps = [
+  { title: 'Shortlist', text: 'DJs who fit your brief, with fee bands and real availability, within 48 hours of your brief.' },
+  { title: 'Contract and advance', text: 'A signed performance agreement and a managed payment schedule. Cancellation terms are written in.' },
+  { title: 'Rig, sound and rider', text: 'The DJ’s own rig or ours, matched to the venue, with sound and lighting through our partner VIGOR MENTORS where the venue has none.' },
+  { title: 'Show day', text: 'Load-in, sound check and a point of contact on the day, so the set starts when your run-of-show says it does.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I book a DJ for an event?',
+    a: `Send the date, city, venue, audience size and the music you want through the <a href="${enquire}">enquiry form</a>, WhatsApp or email. We reply within 24 hours and send a shortlist of DJs with fee bands and availability within 48 hours of your brief. Once you choose, we handle the contract, the equipment and any travel.`,
+  },
+  {
+    q: 'How much does DJ booking cost?',
+    a: 'DJ booking price depends on the hours played, whether the DJ brings the sound and lights, the date, the city and travel. A Saturday in December and a weekday in July are priced very differently. We quote one written total that includes the fee, the equipment and travel, so you can compare options before you commit.',
+  },
+  {
+    q: 'Does the DJ bring the sound system?',
+    a: 'If you want them to. Some DJs play on their own rig; otherwise sound and lighting come through our partner VIGOR MENTORS. If the venue has its own system, we check it against the DJ’s rider before the date.',
+  },
+  {
+    q: 'Can you book a DJ for an office party or a corporate event?',
+    a: 'Yes. A DJ suits a year-end office party, the after-party of an annual day, an offsite evening or a client dinner. For corporate events, plan 2–4 weeks ahead for most dates and 6–8 weeks for December and financial-year-end dates. A DJ can also sit inside a wider line-up of <a href="/corporate-entertainment/">corporate event entertainment</a>, with a <a href="/stand-up-comedy-shows/">comedian</a> or a <a href="/singer-booking/">singer</a> earlier in the evening.',
+  },
+  {
+    q: 'Can you book a DJ for a college fest?',
+    a: 'Yes. A DJ or EDM night is how most fests close. Send your fest dates, expected footfall and budget band; for fest season, book 1–3 months ahead, because DJ calendars fill early. If you want the stage, sound and lights produced too, see <a href="/college-fest-entertainment/">college fest artist booking</a>.',
+  },
+  {
+    q: 'Do you book DJs in Bangalore and other cities?',
+    a: 'Yes. The Show Company is based in Bengaluru, so a DJ in Bangalore is the simplest booking we make, and we book DJs for events in any city in India, including Delhi NCR, Mumbai, Hyderabad, Chennai, Pune and Kolkata. Travel is built into the quote.',
+  },
+];
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: 'DJ Booking',
+    serviceType: 'DJ booking',
+    provider: organization,
+    areaServed: { '@type': 'Country', name: 'India' },
+    description: 'DJ booking across India: DJs for office parties, corporate events and college fest DJ nights, with or without sound, a written quote and a signed contract. For weddings and private parties, the artist only.',
+    url: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Artist booking', item: `${site.url}/artist-booking/` },
+      { '@type': 'ListItem', position: 3, name: 'DJ booking', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  },
+];
+---
+
+<Base
+  title="DJ Booking in India | The Show Company"
+  description="DJ booking across India: book a DJ for an office party, corporate event or college fest. With or without sound, a shortlist in 48 hours."
+  path={path}
+  jsonLd={jsonLd}
+>
+  <Hero photo={photos.concertStageA} size="compact" ratio="3/2" ratioSmall="16/9">
+    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Artist booking', href: '/artist-booking/' }, { label: 'DJ booking' }]} />
+    <h1 slot="title">{h1}</h1>
+    <p slot="lead" class="t-lead">DJ booking for events anywhere in India. Based in Bengaluru, we find a DJ for your office party, corporate event or college fest who fits your crowd, your venue and your budget, sort the sound, and put the booking in writing.</p>
+    <Fragment slot="actions">
+      <Button href={enquire} icon="arrow-right">Request a shortlist</Button>
+      <Button href="/artist-booking/" variant="outline">All artists we book</Button>
+    </Fragment>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Which kind of DJ for your event">
+        <p class="t-lead">A DJ for an event is one of three jobs. Pick by the crowd and the hour, not by the name.</p>
+      </SectionHeader>
+      <RuledList items={formats} level={3} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="What to tell us">
+        <p class="t-lead">Four answers are enough for a useful shortlist.</p>
+      </SectionHeader>
+      <RuledList items={brief} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="How the booking works" />
+      <RuledList numbered items={steps} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__aside">
+        <SectionHeader stack size="h3" title="DJ booking FAQs" lead="Tell us the date, the city and the crowd.">
+          <TextLink href={enquire}>Request a shortlist</TextLink>
+        </SectionHeader>
+      </div>
+      <div class="split__main">
+        {
+          faqs.map((f) => (
+            <FaqItem question={f.q} group="dj-faq">
+              <p set:html={f.a} />
+            </FaqItem>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ActLinks current={path} />
+
+  <NextBand href="/artist-booking/" title="Artist booking" blurb="Comedians, singers, DJs, bands and anchors." />
+</Base>

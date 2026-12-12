@@ -13,6 +13,7 @@ import TextLink from '../components/TextLink.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import RuledList from '../components/RuledList.astro';
 import FaqItem from '../components/FaqItem.astro';
+import ActLinks from '../components/ActLinks.astro';
 import NextBand from '../components/NextBand.astro';
 import { photos } from '../data/photos';
 import { site, organization } from '../data/site';
@@ -45,7 +46,7 @@ const steps = [
 const faqs = [
   {
     q: 'How do I book a live band for an event?',
-    a: `Send the date, city, venue, audience size and the music you want through the <a href="${enquire}">enquiry form</a>, WhatsApp or email. We reply within 24 hours and send a shortlist of bands with fee bands and availability within 48 hours of your brief. Once you choose, we handle the contract, travel and the technical rider.`,
+    a: `Send the date, city, venue, audience size and the music you want through the <a href="${enquire}">enquiry form</a>, WhatsApp or email. We reply within 24 hours and send a shortlist of bands with fee bands and availability within 48 hours of your brief. Once you choose, we handle the contract, travel and the technical rider. For weddings and private events we provide the artist only, not catering, decor or event management.`,
   },
   {
     q: 'How much does it cost to book a live band?',
@@ -154,6 +155,8 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
+  <ActLinks current={path} />
 
   <NextBand href="/artist-booking/" title="Artist booking" blurb="Comedians, singers, DJs, bands and anchors." />
 </Base>

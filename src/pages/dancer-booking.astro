@@ -1,0 +1,161 @@
+---
+// /dancer-booking/ — one intent: book dancers or a dance troupe for an event (act-types-2026-12-12.md:
+// "dancer booking" 320, KD 0, commercial; SERP includes Instagram and Facebook results). Same pattern
+// as /magician-booking/. Owner fact (2026-12-12 brief): The Show Company books dancers. No troupe
+// names, styles on the roster, fees, show history or dance photographs exist, so none are written;
+// styles are named only as choices the buyer states. The photograph is a stage of our own.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import RuledList from '../components/RuledList.astro';
+import FaqItem from '../components/FaqItem.astro';
+import ActLinks from '../components/ActLinks.astro';
+import NextBand from '../components/NextBand.astro';
+import { photos } from '../data/photos';
+import { site, organization } from '../data/site';
+
+const path = '/dancer-booking/';
+const pageUrl = `${site.url}${path}`;
+const enquire = site.nav.cta.href;
+const h1 = 'Dancer booking: book dancers or a dance troupe for your event';
+
+const formats = [
+  { title: 'Dance troupe performance', text: 'A choreographed set by a group, performed to the whole room from a stage. Suits annual days, fests, launches and sangeets.' },
+  { title: 'Solo or duo dancers', text: 'A featured act between segments, or dancers performing alongside a singer or a DJ set. Suits dinners, receptions and smaller stages.' },
+  { title: 'Opening or entry act', text: 'A short performance built around one moment: the start of the show, a launch or an entry. Describe the moment in your brief and we confirm what is available for your date.' },
+];
+
+const brief = [
+  { title: 'Date, city and venue', text: 'Indoor or outdoor, the stage size, and whether there is a space for the dancers to change.' },
+  { title: 'Audience', text: 'How many guests, roughly what ages, and the kind of event: corporate, campus, wedding or private.' },
+  { title: 'Style and length', text: 'Bollywood, Punjabi, folk, contemporary, fusion or a mix, how many minutes, and how many dancers you have in mind.' },
+  { title: 'Budget band', text: 'A range is enough. It lets us shortlist only dancers and troupes you can actually book.' },
+];
+
+const steps = [
+  { title: 'Shortlist', text: 'Dancers or troupes who fit your brief, with fee bands and real availability, within 48 hours of your brief.' },
+  { title: 'Contract and advance', text: 'A signed performance agreement and a managed payment schedule. Cancellation terms are written in.' },
+  { title: 'Travel, stage and music', text: 'Travel and stay if the troupe travels, the stage size checked against the routine, and the music cues handed to the sound desk.' },
+  { title: 'Show day', text: 'Timings, sound and a point of contact on the day, so the act starts when your run-of-show says it does.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I book dancers or a dance troupe for an event?',
+    a: `Send the date, city, venue, audience and the style you want through the <a href="${enquire}">enquiry form</a>, WhatsApp or email. We reply within 24 hours and send a shortlist of dancers or troupes with fee bands and availability within 48 hours of your brief. Once you choose, we handle the contract, the advance and any travel.`,
+  },
+  {
+    q: 'How much does it cost to book a dance troupe?',
+    a: 'It depends on the number of dancers, the length of the act, the date, the city and travel. We quote one written total that includes the fee and travel, so you can compare options before you commit.',
+  },
+  {
+    q: 'Can you book dancers for a corporate event?',
+    a: 'Yes. A troupe can open an annual day or a launch, and a smaller act works between segments of an award night. For corporate events, plan 2–4 weeks ahead for most dates and 6–8 weeks for December and financial-year-end dates. Dancers can also sit inside a wider line-up of <a href="/corporate-entertainment/">corporate event entertainment</a>.',
+  },
+  {
+    q: 'Do you book dancers for weddings and college fests?',
+    a: 'Yes. For a <a href="/college-fest-entertainment/">college fest</a>, a troupe can open the night before the headline act. For a wedding, a sangeet or another private event, we provide the artist only, not catering, decor or event management: tell us the function, the stage and how long the act runs.',
+  },
+  {
+    q: 'Do you book dancers in Bangalore and other cities?',
+    a: 'Yes. The Show Company is based in Bengaluru, so dancers for an event in Bangalore are the simplest booking we make, and we book dancers and dance troupes for events in any city in India, including Delhi NCR, Mumbai, Hyderabad, Chennai, Pune and Kolkata. Travel is built into the quote.',
+  },
+];
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: 'Dancer Booking',
+    serviceType: 'Dancer and dance troupe booking',
+    provider: organization,
+    areaServed: { '@type': 'Country', name: 'India' },
+    description: 'Dancer booking across India: dance troupes, solo and duo dancers and opening acts for corporate events and college fests, with a written quote and a signed contract. For weddings and private events, the artist only.',
+    url: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Artist booking', item: `${site.url}/artist-booking/` },
+      { '@type': 'ListItem', position: 3, name: 'Dancer booking', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  },
+];
+---
+
+<Base
+  title="Dancer Booking: Dancers & Dance Troupes | The Show Company"
+  description="Dancer booking across India: book dancers or a dance troupe for a corporate event, annual day, launch or college fest. A shortlist in 48 hours."
+  path={path}
+  jsonLd={jsonLd}
+>
+  <Hero photo={photos.ledMandalaWall} size="compact" ratio="3/2" ratioSmall="16/9">
+    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Artist booking', href: '/artist-booking/' }, { label: 'Dancer booking' }]} />
+    <h1 slot="title">{h1}</h1>
+    <p slot="lead" class="t-lead">Dancer booking for events anywhere in India. Based in Bengaluru, we find dancers or a dance troupe that fit your stage, your audience and your budget, and put the booking in writing.</p>
+    <Fragment slot="actions">
+      <Button href={enquire} icon="arrow-right">Request a shortlist</Button>
+      <Button href="/artist-booking/" variant="outline">All artists we book</Button>
+    </Fragment>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Which kind of dance act for your event">
+        <p class="t-lead">Dancers for an event come in three shapes. Pick by the stage and the moment.</p>
+      </SectionHeader>
+      <RuledList items={formats} level={3} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="What to tell us">
+        <p class="t-lead">Four answers are enough for a useful shortlist.</p>
+      </SectionHeader>
+      <RuledList items={brief} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="How the booking works" />
+      <RuledList numbered items={steps} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__aside">
+        <SectionHeader stack size="h3" title="Dancer booking FAQs" lead="Tell us the date, the stage and the moment.">
+          <TextLink href={enquire}>Request a shortlist</TextLink>
+        </SectionHeader>
+      </div>
+      <div class="split__main">
+        {
+          faqs.map((f) => (
+            <FaqItem question={f.q} group="dancer-faq">
+              <p set:html={f.a} />
+            </FaqItem>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ActLinks current={path} />
+
+  <NextBand href="/artist-booking/" title="Artist booking" blurb="Comedians, singers, DJs, bands and anchors." />
+</Base>
