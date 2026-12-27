@@ -5,9 +5,8 @@ import { actPages } from '../data/site';
 
 const { current } = Astro.props as { current: string };
 const others = actPages.filter((p) => p.href !== current);
-// Mid-sentence text: "Stand-up comedy" reads as the act; other labels lose their capital ("DJ" keeps its).
-const text = (p: { label: string; href: string }) =>
-  p.href === '/stand-up-comedy-shows/' ? 'comedian booking' : p.label.replace(/^[A-Z][a-z]/, (m) => m.toLowerCase());
+// Mid-sentence text: labels lose their capital ("DJ" keeps its).
+const text = (p: { label: string; href: string }) => p.label.replace(/^[A-Z][a-z]/, (m) => m.toLowerCase());
 ---
 
 <section class="section">

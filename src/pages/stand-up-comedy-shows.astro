@@ -88,7 +88,7 @@ const faqs = [
   },
   {
     q: 'Which cities do you cover?',
-    a: 'We operate pan-India — Delhi NCR, Mumbai, Bangalore, Hyderabad, Chennai, Kolkata, Jaipur, Dehradun and 50+ cities so far. If your city has a venue, we can produce a show in it.',
+    a: 'We are based in Bengaluru and book comedians for events in any city in India, from Delhi NCR, Mumbai and Hyderabad to Chennai, Kolkata, Jaipur and Dehradun. The comedian’s travel and stay are in the one written quote. If your city has a venue, we can produce a show in it.',
   },
   {
     q: 'How do I book a comedian for a corporate event?',
@@ -121,7 +121,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'Stand-up comedy shows', item: url },
+      { '@type': 'ListItem', position: 2, name: 'Comedian booking', item: url },
     ],
   },
   {
@@ -139,12 +139,12 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <Hero photo={photos.micPalace} ratio="4/5">
-    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Stand-up comedy shows' }]} />
+    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Comedian booking' }]} />
     <h1 slot="title" class="su-h1">
       <span class="t-kicker su-h1__kicker">Comedian booking in India:</span>
       <span class="su-h1__line">book a <span class="nowrap">stand-up</span> comedian</span>
     </h1>
-    <p slot="lead" class="t-lead">Book stand-up comedians for college fests, corporate events, office parties and ticketed shows. From club nights to 2,000-seat auditoriums, we book the comedian, build the stage and fill the room.</p>
+    <p slot="lead" class="t-lead">Book a comedian for a college fest, corporate event, office party or ticketed show. From club nights to 2,000-seat auditoriums, we book stand-up comedians, build the stage and fill the room.</p>
     <Fragment slot="actions">
       <Button href={site.nav.cta.href} icon="arrow-right">Get a comedian shortlist</Button>
       <Button href={cost} variant="outline">What a comedian costs</Button>
@@ -167,7 +167,7 @@ const jsonLd = [
       <div class="formats">
         <div class="formats__copy">
           <h2 class="t-h2 formats__title" id="formats-title" data-reveal="lines">Stand-up comedy shows we <em>produce</em></h2>
-          <p class="dim" data-reveal>The Show Company doesn’t just send you a comedian’s number. As a stand-up comedy show organiser, we match the comedian to the room and produce the night, as we have in 50+ cities, for Graphic Era, DPS and BITS Pilani. Four rooms, each with its own brief.</p>
+          <p class="dim" data-reveal>The Show Company doesn’t just send you a comedian’s number. As a stand-up comedy show organiser, we match the comedian to the room and produce the night, as we have for Graphic Era, DPS and BITS Pilani. Four rooms, each with its own brief.</p>
           <p class="dim" data-reveal>More than comedy on the bill? The same team handles <a class="link" href="/singer-booking/">singer booking</a>, <a class="link" href="/dj-booking/">DJ booking</a>, <a class="link" href="/magician-booking/">magician booking</a> and <a class="link" href="/live-band-booking/">live band booking</a> for the same night.</p>
         </div>
 
@@ -263,7 +263,7 @@ const jsonLd = [
   <section class="section" aria-label="Questions">
     <div class="wrap split">
       <div class="split__aside">
-        <SectionHeader stack title="Stand-up booking FAQs" />
+        <SectionHeader stack title="Comedian booking FAQs" />
       </div>
       <div class="split__main">
         <div class="faqs">
