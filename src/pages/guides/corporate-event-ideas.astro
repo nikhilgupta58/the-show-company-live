@@ -1,0 +1,187 @@
+---
+// /guides/corporate-event-ideas/ — choosing the entertainment for a corporate event by format, room and audience.
+// Evidence (docs/redesign-2.0/seo/keyword-data.md §2.2, §6.1, §6.2): "corporate event ideas" 110/mo, KD 14,
+// informational, the largest ideas phrase in the corporate cluster; "corporate event ideas" and "company event
+// ideas for employees" each appear as related searches on 20 SERPs; the most repeated corporate PAA is "What
+// are some fun activities for a corporate event?" (5 SERPs), with "ideas for corporate evening entertainment"
+// and "entertainment at a corporate holiday party". The primary is "corporate event ideas" so the guide does not
+// take /corporate-entertainment/'s protected terms ("corporate event entertainment" and its variants), and it
+// links there. Facts are the site's own: 45–60 minute corporate set briefed on audience, industry and red
+// lines; 2–4 weeks ahead, 6–8 for December and financial-year-end; shortlist in 48 hours; one point of contact
+// and one invoice; contract with cancellation terms and a comparable backup. No fees, no named artists, no counts.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import TextLink from '../../components/TextLink.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import RuledList from '../../components/RuledList.astro';
+import DataTable from '../../components/DataTable.astro';
+import FaqItem from '../../components/FaqItem.astro';
+import NextBand from '../../components/NextBand.astro';
+import { photos } from '../../data/photos';
+import { site, organization } from '../../data/site';
+
+const path = '/guides/corporate-event-ideas/';
+const pageUrl = `${site.url}${path}`;
+const enquire = site.nav.cta.href;
+const title = 'Corporate Event Ideas: Entertainment by Format and Room';
+const description = 'Corporate event ideas from an artist booking team: which act suits an annual day, offsite, town hall or client dinner, and how the room and audience decide it.';
+const h1 = 'Corporate event ideas: choose the entertainment by format, room and audience';
+const published = '2026-12-27';
+
+const formats = [
+  { title: 'Annual day or awards night', text: 'The formal part first, then a stand-up comedian while everyone is seated, a singer through dinner and a DJ to close. An anchor holds the awards list together.', link: { href: '/guides/office-annual-day-ideas/', label: 'Office annual day guide' } },
+  { title: 'Year-end or office party', text: 'Fewer speeches, the same building blocks: a short address, a comedian or a singer, then the DJ.', link: { href: '/dj-booking/', label: 'DJ booking' } },
+  { title: 'Team offsite', text: 'The day belongs to the agenda and the team activities. The evening is where an act fits: a comedy set after dinner, or a singer around the bonfire or the bar.', link: { href: '/stand-up-comedy-shows/', label: 'Stand-up comedian booking' } },
+  { title: 'Conference or town hall', text: 'An anchor or emcee keeps the agenda moving and fills the gaps between speakers. Entertainment, if any, goes at the end of the day, once the sessions are done.', link: { href: '/artist-booking/#anchors', label: 'Anchors and emcees' } },
+  { title: 'Client evening or gala dinner', text: 'Music that lets guests talk: a singer on backing tracks or an acoustic set through dinner, a live band if the room is big enough, and a magician for the reception.', link: { href: '/singer-booking/', label: 'Singer booking' } },
+];
+
+const rooms = [
+  ['A small room: a team dinner or an offsite group', 'A comedian, an acoustic singer', 'People sit close to the act, so content is judged harder. Brief the act on who is in the room.'],
+  ['A banquet hall or hotel ballroom', 'Comedian, singer, DJ, anchor', 'The venue’s sound and lighting, checked against each artist’s technical rider, and the time the venue closes.'],
+  ['A large hall or an open lawn', 'Singer or live band, DJ, anchor', 'A stage, sound and lights sized for the space, power, and any sound limit or curfew the venue sets.'],
+];
+
+const questions = [
+  { title: 'Who is in the room?', text: 'Languages, age range, seniority, whether families attend, and what content is off limits.' },
+  { title: 'Seated or standing?', text: 'A comedian needs a seated, listening room. A DJ needs a dance floor. A singer through dinner works with either.' },
+  { title: 'What is the one moment people should remember?', text: 'Pick the headline act for that moment, and build the rest of the evening around it.' },
+  { title: 'Where does it sit in the run of show?', text: 'An act that follows a long awards list or starts during dinner service plays to a tired or distracted room.' },
+  { title: 'What does the venue allow?', text: 'Stage size, sound limits, the closing time, and whether the act can bring its own equipment.' },
+];
+
+const faqs = [
+  {
+    q: 'What are some fun activities for a corporate event?',
+    a: 'Split the event into the agenda and the evening. Team games and workshops fill the day; we do not run those. The evening is where entertainment fits: a stand-up comedian for a seated room, a singer through dinner, and a DJ for the after-party, with an anchor to run the stage.',
+  },
+  {
+    q: 'What are some ideas for corporate evening entertainment?',
+    a: `Order matters more than novelty: formal part first, a headline act while everyone is seated, music through dinner, then a dance floor. A corporate comedy set runs 45–60 minutes and the comedian is briefed on your audience, industry and red lines. For the full range of formats we book, see <a href="/corporate-entertainment/">corporate event entertainment</a>.`,
+  },
+  {
+    q: 'What entertainment works for a corporate holiday party?',
+    a: 'A comedian or a singer for the first part of the evening and a DJ for the rest. For December dates, book 6–8 weeks ahead, because they are the most contested dates of the year.',
+  },
+  {
+    q: 'How do you choose entertainment for a corporate event?',
+    a: 'Start from the format, the room and the audience, then pick one headline act for the moment that matters. Send the date, headcount, city, venue and your red lines, and within 48 hours you get a shortlist of acts with real availability.',
+  },
+  {
+    q: 'How far ahead should we book entertainment for a corporate event?',
+    a: '2–4 weeks for most events, and 6–8 weeks for December and financial-year-end dates, when artist calendars fill fastest.',
+  },
+  {
+    q: 'Can one booking cover the comedian, the singer and the DJ?',
+    a: 'Yes. One brief can combine several acts, with one point of contact and one invoice. Each artist is booked under a contract with cancellation terms and a backup option of comparable profile.',
+  },
+];
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: h1,
+    description,
+    author: organization,
+    publisher: { '@id': organization['@id'] },
+    mainEntityOfPage: pageUrl,
+    image: `${site.url}${site.ogImage.path}`,
+    datePublished: published,
+    dateModified: published,
+    inLanguage: 'en-IN',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${site.url}/guides/` },
+      { '@type': 'ListItem', position: 3, name: 'Corporate event ideas', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  },
+];
+---
+
+<Base title={title} description={description} path={path} og={{ type: 'article' }} jsonLd={jsonLd}>
+  <Hero photo={photos.beamsOverSeats} size="compact" ratio="3/2" ratioSmall="16/9">
+    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'Corporate event ideas' }]} />
+    <h1 slot="title">{h1}</h1>
+    <p slot="lead" class="t-lead">The best corporate event ideas start from the format and the room, not from a list of acts. Here is how we match comedians, singers, DJs and anchors to an annual day, an offsite, a town hall or a client dinner.</p>
+    <Fragment slot="actions">
+      <Button href={enquire} icon="arrow-right">Send your brief</Button>
+      <Button href="/corporate-entertainment/" variant="outline">Corporate entertainment</Button>
+    </Fragment>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Ideas by event format" lead="Each format has a different job for the entertainment." />
+      <RuledList items={formats} level={3} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Match the act to the room" lead="The size and shape of the room decide what can work in it." />
+      <DataTable caption="Corporate venues: what works and what to plan for" columns={['Room', 'Works best for', 'Plan for']} rows={rooms} figure={-1} />
+      <p class="prose measure after">Every artist’s technical rider is checked against the venue before the date. Our <a href="/guides/technical-rider-template/">technical rider template</a> shows what that covers for a comedian, a singer and a DJ.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Five questions to settle before you pick an act" />
+      <RuledList numbered items={questions} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Comedians, singers and DJs first" />
+      <div class="prose measure">
+        <p>Most corporate evenings are built from three acts. A <a href="/stand-up-comedy-shows/">stand-up comedian</a> holds a seated room with clean material written for a mixed audience. A <a href="/singer-booking/">singer</a> carries dinner, in Bollywood, retro or regional music chosen for the room. A <a href="/dj-booking/">DJ</a> turns the end of the evening into a party. A <a href="/live-band-booking/">live band</a> or a <a href="/magician-booking/">magician</a> can join any of them where the room and the format call for it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__aside">
+        <SectionHeader stack size="h3" title="Corporate event FAQs" lead="Tell us the format, the room and the people in it.">
+          <TextLink href={enquire}>Send your brief</TextLink>
+        </SectionHeader>
+      </div>
+      <div class="split__main">
+        {
+          faqs.map((f) => (
+            <FaqItem question={f.q} group="corporate-ideas-faq">
+              <p set:html={f.a} />
+            </FaqItem>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <NextBand href="/corporate-entertainment/" title="Corporate entertainment" blurb="Comedians, singers, DJs and emcees for annual days and offsites." />
+</Base>
+
+<style>
+  .measure {
+    max-inline-size: 68ch;
+  }
+  .after {
+    margin-block-start: var(--s-6);
+  }
+</style>
