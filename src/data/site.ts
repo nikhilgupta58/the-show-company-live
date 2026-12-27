@@ -10,7 +10,8 @@ export interface NavLink {
 }
 
 const home: NavLink = { label: 'Home', href: '/' };
-const comedy: NavLink = { label: 'Stand-up comedy', href: '/stand-up-comedy-shows/' };
+// Labelled with the page's head query, like the other act pages ("Singer booking", "DJ booking").
+const comedy: NavLink = { label: 'Comedian booking', href: '/stand-up-comedy-shows/' };
 const corporate: NavLink = { label: 'Corporate entertainment', href: '/corporate-entertainment/' };
 const college: NavLink = { label: 'College fests', href: '/college-fest-entertainment/' };
 const artists: NavLink = { label: 'Artist booking', href: '/artist-booking/' };
