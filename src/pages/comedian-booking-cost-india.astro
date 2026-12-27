@@ -23,8 +23,9 @@ const url = new URL(path, site.url).href;
 const title = 'Cost to Book a Comedian in India: 2026 Price List & Rates';
 const description = 'Stand-up comedian price list, 2026: the cost to book a comedian in India by tier, from ₹50,000–₹1.5 lakh to ₹10 lakh+, and what moves the fee.';
 const h1 = 'How much does it cost to book a comedian in India?';
-// The launch date, set once (strategy §5.7): the rate card's caption and Article.dateModified. OWNER: set it on launch day.
-const updated = { iso: '2026-10-01', label: 'October 2026' };
+// The last real content change: the rate card's caption, the visible "Updated" line and Article.dateModified.
+// Bump it only when the page's content changes (the sitemap lastmod follows the file's git date).
+const updated = { iso: '2026-12-27', label: 'December 2026' };
 const quote = site.nav.cta.href;
 const next = nextAfter(path);
 
@@ -60,7 +61,7 @@ const faqs = [
   },
   {
     q: 'What moves the price of booking a comedian?',
-    a: '<p>Five things move comedian booking fees, and they are why two quotes for the same comedian can differ:</p><ul><li><strong>Date and day of week.</strong> Saturday nights in fest or wedding season can price 2–3x a weekday. December and February–March are the most contested calendars.</li><li><strong>City and travel.</strong> Shows in metros where the artist lives cost less than fly-in dates; non-metro venues add flights, stay and ground transport for artist and crew.</li><li><strong>Audience size and format.</strong> A 45–60 minute corporate set, a 90-minute ticketed solo and a fest slot are priced differently by the same artist. The brief matters as much as the name.</li><li><strong>Production scope.</strong> A club has a mic and a spot; an auditorium needs PA, monitors, lighting, a backdrop and a technical crew. Budget ₹40,000–₹3 lakh depending on venue scale.</li><li><strong>Who’s booking.</strong> Direct-to-manager quotes often inflate for corporate buyers. Booking through a production company with ongoing artist relationships usually lands closer to real market rates, and comes with a contract.</li></ul>',
+    a: '<p>Five things move comedian booking fees: the date and day of the week, the city and travel, the audience size and format of the set, the production scope, and who is booking. Production and travel come on top of the fee, and these five are why two quotes for the same comedian can differ:</p><ul><li><strong>Date and day of week.</strong> Saturday nights in fest or wedding season can price 2–3x a weekday. December and February–March are the most contested calendars.</li><li><strong>City and travel.</strong> Shows in metros where the artist lives cost less than fly-in dates; non-metro venues add flights, stay and ground transport for artist and crew.</li><li><strong>Audience size and format.</strong> A 45–60 minute corporate set, a 90-minute ticketed solo and a fest slot are priced differently by the same artist. The brief matters as much as the name.</li><li><strong>Production scope.</strong> A club has a mic and a spot; an auditorium needs PA, monitors, lighting, a backdrop and a technical crew. Budget ₹40,000–₹3 lakh depending on venue scale.</li><li><strong>Who’s booking.</strong> Direct-to-manager quotes often inflate for corporate buyers. Booking through a production company with ongoing artist relationships usually lands closer to real market rates, and comes with a contract.</li></ul>',
   },
   {
     q: 'How much does it cost to book a comedian for a corporate event?',
@@ -129,7 +130,7 @@ const jsonLd = [
     <div class="wrap">
       {/* The short answer (strategy §2.1: kept verbatim), directly above the table it summarises.
           Two sentences and four prices: reference copy, so it is set in the body face, not as a lead. */}
-      <SectionHeader title="Stand-up comedian price list and rates: fee bands by artist tier">
+      <SectionHeader title="2026 stand-up comedian price list and rates: fee bands by artist tier">
         <p class="dim">
           The cost to book a comedian in India is typically <span class="num">₹50,000–₹1.5 lakh</span> for emerging club-circuit comedians, <span class="num">₹2–8 lakh</span> for established touring names, and <span class="num">₹10 lakh</span> and above for national headliners with large social followings or OTT specials. Add production (sound, lighting, stage) and artist travel on top: typically <span class="num">₹40,000–₹3 lakh</span>, depending on venue size and city.
         </p>
