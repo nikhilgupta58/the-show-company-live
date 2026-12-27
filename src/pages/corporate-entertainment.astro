@@ -86,8 +86,8 @@ const faqs = [
     a: 'Yes. We brief every artist on your audience, industry and red lines before the show, and we only shortlist performers with a track record in corporate rooms. The act’s sound, light and stage needs are agreed in writing too: our <a href="/guides/technical-rider-template/">technical rider template</a> shows what goes on that list.',
   },
   {
-    q: 'Do you work outside the metros?',
-    a: 'Yes — we’ve produced events in 50+ cities including Dehradun, Jaipur, Lucknow and Indore. Artist travel is built into the quote so there are no surprise costs.',
+    q: 'Do you book corporate entertainment in Bangalore and other cities?',
+    a: 'Yes. The Show Company is based in Bengaluru, so a corporate event in Bangalore is close to home, and we book corporate entertainment for events in any city in India, in the metros and outside them. For a date out of town, the artist’s travel and stay are settled before the booking and built into the one written quote, so there are no surprise costs.',
   },
   {
     q: 'How far in advance should we book?',
@@ -119,10 +119,10 @@ const jsonLd = [
     name: 'Corporate Event Entertainment',
     serviceType: 'Corporate Entertainment Production',
     provider: organization,
-    // India plus the cities this page names (FAQ 3). Pune and Gurugram wait for the owner (strategy §5.5).
+    // India plus the one city this page names (FAQ 3: the Bengaluru base).
     areaServed: [
       { '@type': 'Country', name: 'India' },
-      ...['Dehradun', 'Jaipur', 'Lucknow', 'Indore'].map((name) => ({ '@type': 'City', name })),
+      { '@type': 'City', name: 'Bengaluru' },
     ],
     description:
       'Corporate event entertainment across India: corporate comedy shows, live bands, DJs, emcees and full technical production for annual days, offsites, galas, award nights and client events.',
