@@ -1,0 +1,210 @@
+---
+// /guides/college-fest-planning-checklist/ — the fest committee's side of planning the entertainment.
+// Evidence (docs/redesign-2.0/seo/, 2026-12-27): Search Console 28d shows "college fest" 358 impressions at
+// position 10.4 (the site's largest non-brand query), plus "artist for college fest", "singers for college
+// fest", "celebrities for college events" and "clg fest". Google Ads reports no volume for any college fest
+// planning phrase (keyword-data.md §0, keyword-opportunities point 2), so this is a Search Console bet, not an
+// Ads one. The "college fest entertainment" SERP is ideas lists (keyword-data §4.26) and its PAA asks "What are
+// some creative ideas for a college fest?"; "college fest artist booking" PAA asks "How do artists get booked for
+// festivals?". The primary is "college fest planning" so the guide does not take /college-fest-entertainment/'s
+// protected terms. Facts are the site's own: seasons Feb–Apr and Sep–Nov, lock 1–3 months ahead, reply in 24
+// hours, line-up proposal in 48, written quotes, GST invoices, purchase orders, signed contracts, VIGOR MENTORS
+// rig or an audit of the campus setup, producer on campus, backup plans. No fees, no named artists, no counts.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import TextLink from '../../components/TextLink.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import RuledList from '../../components/RuledList.astro';
+import DataTable from '../../components/DataTable.astro';
+import FaqItem from '../../components/FaqItem.astro';
+import NextBand from '../../components/NextBand.astro';
+import { photos } from '../../data/photos';
+import { site, organization } from '../../data/site';
+
+const path = '/guides/college-fest-planning-checklist/';
+const pageUrl = `${site.url}${path}`;
+const enquire = site.nav.cta.href;
+const title = 'College Fest Planning Checklist for Fest Committees';
+const description = 'A college fest planning checklist from a booking team: approvals, budget and sponsors, ideas for each night, matching acts to the venue, and a timeline.';
+const h1 = 'College fest planning checklist: the entertainment, step by step';
+const published = '2026-12-27';
+
+const approvals = [
+  { title: 'Dates the administration has signed off', text: 'Which days, which nights, and the time the campus wants the stage dark. Every artist conversation starts from these.' },
+  { title: 'Who releases the money, and how', text: 'The faculty coordinator or dean who signs, and the process they follow: an advance and a settlement, a purchase order, GST invoices. Tell the booking side on day one so the contract is written to match.' },
+  { title: 'A budget band, with sponsor money kept separate', text: 'The college’s amount, and what sponsors have actually committed. Plan the line-up on money that is confirmed, and treat sponsor money as a bonus until it arrives.' },
+  { title: 'An honest footfall for each night', text: 'How many people each night will hold, and whether students from other colleges get passes. Footfall decides the venue, the sound and the security plan.' },
+  { title: 'Permissions, in writing', text: 'Ask the administration what your campus needs for amplified sound, a large crowd and a late finish, and who grants it. The rules differ by campus, city and state, so settle this before any act is confirmed.' },
+];
+
+const nights = [
+  { title: 'A comedy night', text: 'One headline stand-up comedian in front of a seated, listening crowd. It belongs in an auditorium or a seated tent, not on an open ground during a concert.', link: { href: '/stand-up-comedy-shows/', label: 'Stand-up comedian booking' } },
+  { title: 'A singer pro-night', text: 'The marquee night, where the biggest name on the poster goes. A singer on backing tracks, acoustic, or fronting a band, with the hospitality and the rider handled.', link: { href: '/singer-booking/', label: 'Singer booking' } },
+  { title: 'A DJ or EDM night', text: 'The night that closes the fest. Bollywood, EDM or commercial, on the DJ’s own rig or a hired one, matched to the ground.', link: { href: '/dj-booking/', label: 'DJ booking' } },
+  { title: 'A live band', text: 'For a committee that wants live instruments on the pro-night stage. A band needs more stage, more inputs and a longer changeover than a singer on tracks.', link: { href: '/live-band-booking/', label: 'Live band booking' } },
+  { title: 'Anchors between events', text: 'An anchor keeps competitions, prize announcements and changeovers moving, so the stage is never silent between acts.', link: { href: '/artist-booking/#anchors', label: 'Anchors and emcees' } },
+];
+
+const rooms = [
+  ['Auditorium, seated', 'Comedy night, an acoustic singer', 'Fixed seats and a house sound system: check both against the artist’s technical rider well before the date.'],
+  ['Open ground or outdoor stage', 'Singer pro-night, DJ night', 'A hired stage, sound, lights and power, a barricade in front of the stage, entry and exit points, and the time the sound must stop.'],
+  ['Large tent or indoor hall', 'Singer on tracks, DJ night, a seated comedy night', 'Whether the crowd will be seated or standing, where the stage goes, and how people get in and out.'],
+];
+
+const timeline = [
+  ['Before you call anyone', 'Approved dates, the budget band, footfall per night, the nights you want, and the permissions question answered.'],
+  ['1–3 months before', 'Lock the line-up. Fest season runs February–April and September–November, and artist calendars fill first then. Sign the contracts.'],
+  ['After the contracts are signed', 'Announce the line-up and send it to sponsors. Use an artist’s name or photograph only as the contract allows.'],
+  ['2–4 weeks before', 'Check the stage, sound and lights against each technical rider. Confirm travel, hotel and green room for every artist.'],
+  ['The week before', 'Share the run of show with the anchors, the security team and the volunteers. Fix the entry plan for each night.'],
+  ['Show day', 'Sound check before the gates open, one point of contact for each artist, and the run of show on paper backstage.'],
+];
+
+const faqs = [
+  {
+    q: 'How do you plan a college fest?',
+    a: 'Start with what the administration controls: approved dates, who releases the money, the budget, the footfall for each night and the permissions for sound and crowds. Then choose the nights, such as a comedy night, a singer pro-night and a DJ night, match each to a venue, and lock the artists 1–3 months ahead. Announce only after the contracts are signed.',
+  },
+  {
+    q: 'What are some creative ideas for a college fest?',
+    a: `Give each night one job. A comedy night for a seated crowd, a singer pro-night for the marquee name, and a DJ night to close the fest, with anchors running the stage between competitions. For how we produce each of these, see <a href="/college-fest-entertainment/">college fest entertainment</a>.`,
+  },
+  {
+    q: 'How do artists get booked for college fests?',
+    a: 'The committee sends its dates, footfall and budget band. We reply within 24 hours, and within 48 hours of the brief the committee gets a line-up proposal with a written quote. Once the committee confirms, the artist contracts are signed, and travel, hospitality and the technical rider are handled before the date. On show day a producer is on campus.',
+  },
+  {
+    q: 'Who are the best singers for a college fest?',
+    a: 'The one your crowd will sing along with, and that depends on the campus: the languages students speak, the music they follow and the size of the ground. We do not publish a ranked list. Send your footfall, budget band and the kind of music your students want, and the shortlist names singers with real availability for your dates.',
+  },
+  {
+    q: 'Can you book a celebrity for a college event?',
+    a: 'Where the budget allows it, yes. A headline name is scoped honestly against the budget before anyone is promised, because fee, travel, hospitality and technical rider all grow with the name. If the budget will not stretch, we say so and suggest the strongest line-up it does buy.',
+  },
+  {
+    q: 'Do sponsors change how we should book?',
+    a: 'They change the order. Book on the money that is confirmed, sign the contracts, then take the confirmed line-up to sponsors. Before an artist’s name or photograph goes on a poster or a sponsor deck, check that the contract allows it.',
+  },
+];
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: h1,
+    description,
+    author: organization,
+    publisher: { '@id': organization['@id'] },
+    mainEntityOfPage: pageUrl,
+    image: `${site.url}${site.ogImage.path}`,
+    datePublished: published,
+    dateModified: published,
+    inLanguage: 'en-IN',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${site.url}/guides/` },
+      { '@type': 'ListItem', position: 3, name: 'College fest planning checklist', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  },
+];
+---
+
+<Base title={title} description={description} path={path} og={{ type: 'article' }} jsonLd={jsonLd}>
+  <Hero photo={photos.collegeTentStage} size="compact" ratio="3/2" ratioSmall="16/9">
+    <Breadcrumb slot="top" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'College fest planning checklist' }]} />
+    <h1 slot="title">{h1}</h1>
+    <p slot="lead" class="t-lead">Most of college fest planning happens before a single artist is called: approvals, money, footfall and permissions. This checklist is the fest committee’s side of it, written from how we book comedians, singers and DJs for fests.</p>
+    <Fragment slot="actions">
+      <Button href={enquire} icon="arrow-right">Send your fest brief</Button>
+      <Button href="/college-fest-entertainment/" variant="outline">College fest entertainment</Button>
+    </Fragment>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Settle these before you call an artist" lead="Five things the administration controls. Each one changes which acts you can book." />
+      <RuledList numbered items={approvals} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="College fest entertainment ideas, night by night" />
+      <div class="prose measure intro">
+        <p>Many college fest ideas lists are about competitions and decor. These are the entertainment decisions: which act, on which night, and why.</p>
+      </div>
+      <RuledList items={nights} level={3} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Match the act to the venue" lead="The same singer needs a different setup in an auditorium and on an open ground." />
+      <DataTable caption="Fest venues: what works and what to plan for" columns={['Venue', 'Works best for', 'Plan for']} rows={rooms} figure={-1} />
+      <p class="prose measure after">Every artist sends a technical rider: the sound, light and stage they need. Our <a href="/guides/technical-rider-template/">technical rider template</a> shows what it covers and how to check it against a campus stage. Where the campus has no rig, our partner VIGOR MENTORS can bring one; where it does, our production team can audit it against the rider.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Planning timeline" lead="Work back from the first night of the fest." />
+      <DataTable caption="College fest entertainment: what to do and when" columns={['When', 'What to do']} rows={timeline} figure={-1} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeader title="Paperwork the dean will ask for" />
+      <div class="prose measure">
+        <p>A written quote before the committee commits, a signed contract with each artist, and GST invoices against those contracts. We work with institutional advance and settlement cycles and purchase orders, so tell us your college’s process in the first message. Cancellation terms and a backup plan belong in the contract, so the fest does not rest on one phone number.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__aside">
+        <SectionHeader stack size="h3" title="College fest planning FAQs" lead="Send your dates, footfall and budget band.">
+          <TextLink href={enquire}>Send your fest brief</TextLink>
+        </SectionHeader>
+      </div>
+      <div class="split__main">
+        {
+          faqs.map((f) => (
+            <FaqItem question={f.q} group="fest-planning-faq">
+              <p set:html={f.a} />
+            </FaqItem>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <NextBand href="/college-fest-entertainment/" title="College fest entertainment" blurb="Comedy nights, singer pro-nights and DJ nights, produced." />
+</Base>
+
+<style>
+  .measure {
+    max-inline-size: 68ch;
+  }
+  .intro {
+    margin-block-end: var(--s-6);
+  }
+  .after {
+    margin-block-start: var(--s-6);
+  }
+</style>

@@ -278,6 +278,43 @@
       ],
       "minWords": 700
     },
+    "/guides/corporate-event-ideas/": {
+      "title": "Corporate Event Ideas: Entertainment by Format and Room",
+      "description": "Corporate event ideas from an artist booking team: which act suits an annual day, offsite, town hall or client dinner, and how the room and audience decide it.",
+      "h1": "Corporate event ideas: choose the entertainment by format, room and audience",
+      "primary": "corporate event ideas",
+      "secondary": [
+        "fun activities for a corporate event",
+        "corporate evening entertainment",
+        "corporate holiday party",
+        "team offsite",
+        "town hall",
+        "client evening"
+      ],
+      "protected": [
+        "corporate event ideas"
+      ],
+      "minWords": 700
+    },
+    "/guides/college-fest-planning-checklist/": {
+      "title": "College Fest Planning Checklist for Fest Committees",
+      "description": "A college fest planning checklist from a booking team: approvals, budget and sponsors, ideas for each night, matching acts to the venue, and a timeline.",
+      "h1": "College fest planning checklist: the entertainment, step by step",
+      "primary": "college fest planning",
+      "secondary": [
+        "college fest entertainment ideas",
+        "creative ideas for a college fest",
+        "fest committee",
+        "singer pro-night",
+        "DJ night",
+        "sponsors",
+        "footfall"
+      ],
+      "protected": [
+        "college fest planning"
+      ],
+      "minWords": 700
+    },
     "/comedian-booking-cost-india/": {
       "title": "Cost to Book a Comedian in India: 2026 Price List & Rates",
       "description": "Stand-up comedian price list, 2026: the cost to book a comedian in India by tier, from ₹50,000–₹1.5 lakh to ₹10 lakh+, and what moves the fee.",
