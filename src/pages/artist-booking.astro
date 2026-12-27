@@ -91,8 +91,8 @@ const faqs = [
     a: 'Yes. The Show Company is based in Bengaluru, so an emcee in Bangalore is a booking we make close to home, and we book anchors, emcees and hosts for events in any city in India. Send the run-of-show, the languages and the date, and we come back with options and availability.',
   },
   {
-    q: 'I’m an artist. How can I collaborate with The Show Company?',
-    a: `We’re always looking for talented artists. Send your portfolio, showreel, and a brief introduction to <a href="${site.contact.email.href}">${site.contact.email.label}</a>. Our talent acquisition team reviews all submissions and reaches out to artists whose style aligns with our upcoming projects. We offer artist management, booking, and full production support to help artists focus on their craft while we handle the logistics.`,
+    q: 'I’m an artist. Can I get booked through The Show Company?',
+    a: 'We book artists for client events: colleges, corporates and venues. We do not hold auditions, take portfolio submissions, or manage or represent artists, and we do not run an open application. An artist is added only when we need them for a client event.',
   },
 ];
 const plain = (html: string) => html.replace(/<[^>]+>/g, '');
@@ -102,7 +102,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${pageUrl}#service`,
-    name: 'Artist Booking & Management',
+    name: 'Artist Booking',
     serviceType: 'Artist Booking Agency',
     provider: organization,
     areaServed: { '@type': 'Country', name: 'India' },
